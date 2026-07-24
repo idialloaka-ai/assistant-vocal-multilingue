@@ -7,6 +7,17 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-07-24
+
+### Ajouté
+- Initialisation complète du socle FastAPI (`backend/app/main.py`).
+- Module de configuration centralisé (`backend/app/core/config.py`) via `pydantic-settings`.
+- Système de journalisation standardisé (`backend/app/core/logging.py`).
+- Endpoints de santé et métadonnées (`GET /` et `GET /health`).
+- Stubs d'endpoints API avec réponse HTTP 501 Not Implemented (`POST /audio/upload`, `POST /langid/predict`, `POST /asr/transcribe`, `POST /retrieval/search`).
+- Documentation interactive Swagger UI (`/docs`) et ReDoc (`/redoc`).
+- Suite de tests unitaires backend (`backend/tests/test_main.py`).
+
 ## [0.2.0] - 2026-07-24
 
 ### Ajouté

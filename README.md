@@ -47,26 +47,18 @@ Le projet s'appuie sur le jeu de données officiel **Google FLEURS** (`google/fl
 - 🇸🇳 **Wolof (`wo_sn`)** : 3 155 échantillons audio (~11.9 heures au total).
 - 🇸🇳 **Fula (`ff_sn`)** : 3 395 échantillons audio (~12.8 heures au total).
 
-### Justification des Langues :
-Ces trois langues représentent plus de 80 millions de locuteurs en Afrique de l'Ouest. La combinaison de variantes nigérianes (`yo_ng`) et sénégalaises (`wo_sn`, `ff_sn`) permet d'évaluer la robustesse des modèles face à des zones géographiques et acoustiques variées.
-
-### Synthèse des Données :
-- **Total général** : 10 435 extraits audio parallèles pour une durée cumulée de **~39.2 heures**.
-- **Format audio** : 16 000 Hz, mono, float32 (directement compatible avec OpenAI Whisper).
-- **Durée moyenne des audios** : 13.5 secondes par extrait.
-- **Rapport de synthèse détaillé** : Consulter [`backend/docs/dataset_summary.md`](backend/docs/dataset_summary.md) et le notebook d'exploration [`backend/notebooks/01_dataset_exploration.ipynb`](backend/notebooks/01_dataset_exploration.ipynb).
-
 ---
 
-## 🛠️ Stack Technique
+## 🛠️ Stack Technique & API Backend
 
 | Domaine | Technologies Utilisées |
 | :--- | :--- |
 | **Jeux de données Audio** | Google FLEURS (Sub-Saharan Africa subset) |
+| **Backend API** | FastAPI, Uvicorn, Pydantic-Settings |
+| **Documentation API** | Swagger UI (`/docs`), ReDoc (`/redoc`) |
 | **Identification & ML** | Scikit-learn, PyTorch, Librosa |
 | **Transcription ASR** | OpenAI Whisper / Hugging Face Transformers |
 | **Vector DB & RAG** | FAISS, Sentence Transformers (`paraphrase-multilingual-MiniLM-L12-v2`) |
-| **Backend API** | FastAPI, Uvicorn, Pydantic |
 | **Frontend UI** | React 18, Vite, Lucide Icons |
 | **Qualité & CI** | Pytest, Ruff, Conventional Commits |
 
@@ -78,8 +70,10 @@ Ces trois langues représentent plus de 80 millions de locuteurs en Afrique de l
 assistant-vocal-multilingue/
 ├── backend/                  # Application Backend & Moteurs IA
 │   ├── app/                  # Application FastAPI
+│   │   ├── main.py           # Point d'entrée principal FastAPI
 │   │   ├── api/              # Endpoints REST & WebSockets
-│   │   ├── core/             # Configuration, Sécurité, Logging
+│   │   │   └── routes/       # health.py, audio.py, langid.py, asr.py, retrieval.py
+│   │   ├── core/             # Configuration (config.py) & Logging (logging.py)
 │   │   ├── services/         # Services IA (data_loader.py, Language ID, Whisper ASR, FAISS)
 │   │   ├── models/           # Entités métier internes
 │   │   ├── schemas/          # Schémas de validation Pydantic
@@ -88,7 +82,7 @@ assistant-vocal-multilingue/
 │   ├── docs/                 # Documentation technique du dataset (dataset_summary.md)
 │   ├── notebooks/            # Notebooks Jupyter (01_dataset_exploration.ipynb)
 │   ├── scripts/              # Scripts d'automatisation et d'évaluation
-│   └── tests/                # Suite de tests unitaires et d'intégration
+│   └── tests/                # Suite de tests unitaires (test_main.py)
 ├── frontend/                 # Application Frontend React
 │   ├── public/               # Ressources statiques publiques
 │   └── src/                  # Code source React (Composants, Pages, Hooks, Services)
@@ -112,43 +106,34 @@ assistant-vocal-multilingue/
 
 - [x] **Mission 1 : Initialisation & Architecture** (Structure, règles Git, documentation, configurations)
 - [x] **Mission 2 : Exploration & Préparation des Données** (Chargement & analyse de Google FLEURS Yoruba/Wolof/Fula)
-- [ ] **Mission 3 : Identification de Langue** (Extraction de caractéristiques & Classifieur)
-- [ ] **Mission 4 : Intégration ASR Whisper** (Pipeline de transcription automatique)
-- [ ] **Mission 5 : Module RAG & FAISS** (Embeddings multilingues & recherche vectorielle)
-- [ ] **Mission 6 : API FastAPI Backend** (Endpoints REST & WebSockets audio)
+- [x] **Mission 3 : Socle Backend FastAPI** (Configuration, routes de santé, stubs 501, logging & tests)
+- [ ] **Mission 4 : Module Identification de Langue** (Extraction de caractéristiques & Classifieur)
+- [ ] **Mission 5 : Intégration ASR Whisper** (Pipeline de transcription automatique)
+- [ ] **Mission 6 : Module RAG & FAISS** (Embeddings multilingues & recherche vectorielle)
 - [ ] **Mission 7 : Application Frontend React** (Interface interactive & enregistrement audio)
 - [ ] **Mission 8 : Tests, Évaluation & Soutenance** (Mesure des métriques WER/Accuracy et présentation finalisée)
 
 ---
 
-## ⚙️ Installation (À compléter)
+## ⚙️ Installation & Lancement du Backend
 
 ```bash
-# 1. Cloner le dépôt
-git clone https://github.com/votre-compte/assistant-vocal-multilingue.git
-cd assistant-vocal-multilingue
-
-# 2. Configurer l'environnement virtuel Python Backend
+# 1. Configurer l'environnement virtuel Python
 python -m venv .venv
 source .venv/bin/activate  # Sur Windows : .venv\Scripts\activate
+
+# 2. Installer les dépendances
 pip install -r requirements.txt
 
-# 3. Configurer l'environnement Frontend React
-cd frontend
-npm install
-```
-
----
-
-## 🚀 Utilisation (À compléter)
-
-```bash
-# Lancement du serveur backend FastAPI (Depuis la racine)
+# 3. Lancer le serveur Backend FastAPI
 uvicorn backend.app.main:app --reload --port 8000
-
-# Lancement de l'application frontend React (Depuis ./frontend)
-npm run dev
 ```
+
+### Accès aux interfaces interactives :
+- **API Root** : [http://localhost:8000/](http://localhost:8000/)
+- **Health Check** : [http://localhost:8000/health](http://localhost:8000/health)
+- **Documentation Swagger UI** : [http://localhost:8000/docs](http://localhost:8000/docs)
+- **Documentation ReDoc** : [http://localhost:8000/redoc](http://localhost:8000/redoc)
 
 ---
 
