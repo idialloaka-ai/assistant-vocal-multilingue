@@ -4,7 +4,11 @@ Routes de contrôle et d'état de santé de l'application Kasa.
 
 from typing import Dict
 from fastapi import APIRouter
-from backend.app.core.config import settings
+
+try:
+    from app.core.config import settings
+except ImportError:
+    from backend.app.core.config import settings
 
 router = APIRouter(tags=["Health & Status"])
 

@@ -6,7 +6,11 @@ Valide les endpoints de base (/ et /health) ainsi que les réponses 501 des stub
 
 import pytest
 from fastapi.testclient import TestClient
-from backend.app.main import app
+
+try:
+    from app.main import app
+except ImportError:
+    from backend.app.main import app
 
 client = TestClient(app)
 

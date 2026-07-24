@@ -6,14 +6,30 @@ enregistre l'ensemble des routeurs API et active la documentation Swagger/ReDoc.
 """
 
 from contextlib import asynccontextmanager
+import os
+import sys
 from typing import AsyncGenerator
+
+# Résolution universelle des chemins pour garantir le fonctionnement multi-répertoires
+_current_dir = os.path.dirname(os.path.abspath(__file__))  # backend/app
+_backend_dir = os.path.dirname(_current_dir)                # backend
+_root_dir = os.path.dirname(_backend_dir)                   # workspace root
+
+for _path in [_root_dir, _backend_dir]:
+    if _path not in sys.path:
+        sys.path.insert(0, _path)
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.api.routes import asr, audio, health, langid, retrieval
-from backend.app.core.config import settings
-from backend.app.core.logging import logger
+try:
+    from app.api.routes import asr, audio, health, langid, retrieval
+    from app.core.config import settings
+    from app.core.logging import logger
+except ImportError:
+    from backend.app.api.routes import asr, audio, health, langid, retrieval
+    from backend.app.core.config import settings
+    from backend.app.core.logging import logger
 
 
 @asynccontextmanager
@@ -64,7 +80,7 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(
-        "backend.app.main:app",
+        "app.main:app",
         host=settings.HOST,
         port=settings.PORT,
         reload=settings.DEBUG
