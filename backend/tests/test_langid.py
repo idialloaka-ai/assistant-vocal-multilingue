@@ -5,7 +5,6 @@ Suite de tests unitaires et d'intégration pour le module Language Identificatio
 import io
 import wave
 import numpy as np
-import pytest
 from fastapi.testclient import TestClient
 
 try:
@@ -22,7 +21,9 @@ except ImportError:
 client = TestClient(app)
 
 
-def create_synthetic_wav_bytes(duration_seconds: float = 1.0, sample_rate: int = 16000) -> bytes:
+def create_synthetic_wav_bytes(
+    duration_seconds: float = 1.0, sample_rate: int = 16000
+) -> bytes:
     """
     Génère un buffer binaire WAV synthétique (onde sinusoïdale à 440 Hz) pour les tests.
     """
@@ -71,6 +72,7 @@ def test_langid_service_prediction():
     wav_bytes = create_synthetic_wav_bytes(duration_seconds=1.0)
     response = langid_service.predict_language_from_bytes(wav_bytes)
 
+    assert isinstance(response, LanguagePredictResponse)
     assert response.detected_language in ["Yoruba", "Wolof", "Fula"]
     assert response.language_code in ["yo", "wo", "ff"]
     assert 0.0 <= response.confidence <= 1.0

@@ -6,7 +6,7 @@ Il ne charge pas encore les données en mémoire mais fournit l'interface propre
 et extensible nécessaire pour les étapes futures (Identification de langue et ASR).
 """
 
-from typing import Dict, List, Optional, Union, Any
+from typing import Any
 
 
 class DatasetLoader:
@@ -15,13 +15,13 @@ class DatasetLoader:
     du jeu de données Google FLEURS pour les langues cibles (Yoruba, Wolof, Fula).
     """
 
-    SUPPORTED_LANGUAGES: Dict[str, str] = {
+    SUPPORTED_LANGUAGES: dict[str, str] = {
         "yo": "yo_ng",  # Yoruba (Nigéria)
         "wo": "wo_sn",  # Wolof (Sénégal)
         "ff": "ff_sn",  # Fula (Sénégal)
     }
 
-    def __init__(self, cache_dir: Optional[str] = None, streaming: bool = True) -> None:
+    def __init__(self, cache_dir: str | None = None, streaming: bool = True) -> None:
         """
         Initialise le chargeur de jeu de données Kasa.
 
@@ -48,7 +48,7 @@ class DatasetLoader:
         """
         if language_code in self.SUPPORTED_LANGUAGES:
             return self.SUPPORTED_LANGUAGES[language_code]
-        
+
         valid_bcp47 = set(self.SUPPORTED_LANGUAGES.values())
         if language_code in valid_bcp47:
             return language_code
@@ -58,7 +58,7 @@ class DatasetLoader:
             f"Les langues valides sont : {list(self.SUPPORTED_LANGUAGES.keys())} ou {list(valid_bcp47)}"
         )
 
-    def load_language(self, language_code: str, split: Optional[str] = None) -> Any:
+    def load_language(self, language_code: str, split: str | None = None) -> Any:
         """
         Charge les données audio et textuelles pour une langue spécifique.
 
@@ -73,7 +73,7 @@ class DatasetLoader:
             "La méthode 'load_language' sera implémentée lors des prochaines missions."
         )
 
-    def load_dataset(self, split: Optional[str] = None) -> Dict[str, Any]:
+    def load_dataset(self, split: str | None = None) -> dict[str, Any]:
         """
         Charge l'ensemble des données pour toutes les langues cibles du projet Kasa.
 

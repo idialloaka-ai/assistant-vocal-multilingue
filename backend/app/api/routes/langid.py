@@ -2,7 +2,7 @@
 Routeur d'identification automatique de la langue (Language ID).
 """
 
-from fastapi import APIRouter, File, UploadFile, HTTPException, status
+from fastapi import APIRouter, File, HTTPException, UploadFile, status
 
 try:
     from backend.app.schemas.langid import LanguagePredictResponse
@@ -19,10 +19,12 @@ router = APIRouter(prefix="/langid", tags=["Language Identification"])
     response_model=LanguagePredictResponse,
     status_code=status.HTTP_200_OK,
     summary="Identification de la langue d'un extrait audio",
-    description="Prédit la langue (Yoruba, Wolof ou Fula) et retourne les probabilités à partir d'un fichier audio servi."
+    description="Prédit la langue (Yoruba, Wolof ou Fula) et retourne les probabilités à partir d'un fichier audio servi.",
 )
 async def predict_language(
-    file: UploadFile = File(..., description="Fichier audio au format WAV, MP3, FLAC ou OGG")
+    file: UploadFile = File(
+        ..., description="Fichier audio au format WAV, MP3, FLAC ou OGG"
+    )
 ) -> LanguagePredictResponse:
     """
     Prédiction de la langue parlée dans le fichier audio envoyé.
@@ -30,7 +32,7 @@ async def predict_language(
     if not file or not file.filename:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Un fichier audio valide doit être fourni."
+            detail="Un fichier audio valide doit être fourni.",
         )
 
     try:
@@ -38,7 +40,7 @@ async def predict_language(
         if not audio_bytes:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
-                detail="Le fichier audio fourni est vide."
+                detail="Le fichier audio fourni est vide.",
             )
 
         result = langid_service.predict_language_from_bytes(audio_bytes)
@@ -48,11 +50,10 @@ async def predict_language(
         raise
     except ValueError as val_err:
         raise HTTPException(
-            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-            detail=str(val_err)
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(val_err)
         ) from val_err
     except Exception as err:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Erreur lors du traitement du fichier audio : {str(err)}"
+            detail=f"Erreur lors du traitement du fichier audio : {err!s}",
         ) from err

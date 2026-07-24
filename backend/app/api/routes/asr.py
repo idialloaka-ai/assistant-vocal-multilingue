@@ -10,7 +10,7 @@ router = APIRouter(prefix="/asr", tags=["Speech Recognition (ASR)"])
 @router.post(
     "/transcribe",
     summary="Transcription audio vers texte via Whisper ASR",
-    description="Génère la transcription textuelle exacte d'un extrait audio en Yoruba, Wolof ou Fula."
+    description="Génère la transcription textuelle exacte d'un extrait audio en Yoruba, Wolof ou Fula.",
 )
 async def transcribe_audio() -> None:
     """
@@ -23,5 +23,5 @@ async def transcribe_audio() -> None:
     """
     raise HTTPException(
         status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="La fonctionnalité de transcription Whisper ASR sera développée dans la Mission 4."
+        detail="La fonctionnalité de transcription Whisper ASR sera développée dans la Mission 4.",
     )

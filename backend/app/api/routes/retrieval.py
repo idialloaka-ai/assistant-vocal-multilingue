@@ -10,7 +10,7 @@ router = APIRouter(prefix="/retrieval", tags=["RAG & FAISS Search"])
 @router.post(
     "/search",
     summary="Recherche d'informations contextuelles dans la base FAISS",
-    description="Effectue une recherche par similarité cosinus dans l'index FAISS à l'aide d'embeddings multilingues."
+    description="Effectue une recherche par similarité cosinus dans l'index FAISS à l'aide d'embeddings multilingues.",
 )
 async def search_context() -> None:
     """
@@ -23,5 +23,5 @@ async def search_context() -> None:
     """
     raise HTTPException(
         status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="La fonctionnalité de recherche vectorielle RAG / FAISS sera développée dans la Mission 5."
+        detail="La fonctionnalité de recherche vectorielle RAG / FAISS sera développée dans la Mission 5.",
     )

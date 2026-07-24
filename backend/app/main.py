@@ -5,15 +5,15 @@ Initialise l'application FastAPI, configure le middleware CORS,
 enregistre l'ensemble des routeurs API et active la documentation Swagger/ReDoc.
 """
 
-from contextlib import asynccontextmanager
 import os
 import sys
-from typing import AsyncGenerator
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 
 # Résolution universelle des chemins pour garantir le fonctionnement multi-répertoires
 _current_dir = os.path.dirname(os.path.abspath(__file__))  # backend/app
-_backend_dir = os.path.dirname(_current_dir)                # backend
-_root_dir = os.path.dirname(_backend_dir)                   # workspace root
+_backend_dir = os.path.dirname(_current_dir)  # backend
+_root_dir = os.path.dirname(_backend_dir)  # workspace root
 
 for _path in [_root_dir, _backend_dir]:
     if _path not in sys.path:
@@ -42,7 +42,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
         "Démarrage de l'application %s (v%s) en environnement '%s'",
         settings.APP_NAME,
         settings.VERSION,
-        settings.ENVIRONMENT
+        settings.ENVIRONMENT,
     )
     yield
     logger.info("Fermeture de l'application %s", settings.APP_NAME)
@@ -56,7 +56,7 @@ app = FastAPI(
     docs_url="/docs",
     redoc_url="/redoc",
     openapi_url="/openapi.json",
-    lifespan=lifespan
+    lifespan=lifespan,
 )
 
 # Configuration du middleware CORS
@@ -80,8 +80,5 @@ if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(
-        "app.main:app",
-        host=settings.HOST,
-        port=settings.PORT,
-        reload=settings.DEBUG
+        "app.main:app", host=settings.HOST, port=settings.PORT, reload=settings.DEBUG
     )

@@ -5,7 +5,6 @@ Ce module gère les paramètres du serveur, la lecture du fichier .env
 et la configuration de la documentation OpenAPI / Swagger.
 """
 
-from typing import List
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -31,7 +30,7 @@ class Settings(BaseSettings):
 
     # Sécurité et CORS
     SECRET_KEY: str = "kasa_super_secret_development_key_change_in_production"
-    CORS_ORIGINS: List[str] = [
+    CORS_ORIGINS: list[str] = [
         "http://localhost:3000",
         "http://localhost:5173",
         "http://127.0.0.1:3000",
@@ -40,9 +39,7 @@ class Settings(BaseSettings):
 
     # Modèles de configuration Pydantic
     model_config = SettingsConfigDict(
-        env_file=".env",
-        env_file_encoding="utf-8",
-        extra="ignore"
+        env_file=".env", env_file_encoding="utf-8", extra="ignore"
     )
 
 

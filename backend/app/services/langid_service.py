@@ -4,9 +4,9 @@ Service métier d'identification automatique de la langue (LangID).
 Gère la prédiction de la langue parlée (Yoruba, Wolof, Fula) à partir d'échantillons audio.
 """
 
-import time
 import os
-from typing import Dict, Tuple, Optional
+import time
+
 import numpy as np
 
 try:
@@ -24,11 +24,7 @@ class LanguageIdentificationService:
     Service d'identification de langue pour le Yoruba, Wolof et Fula.
     """
 
-    LANGUAGE_MAP: Dict[str, str] = {
-        "yo": "Yoruba",
-        "wo": "Wolof",
-        "ff": "Fula"
-    }
+    LANGUAGE_MAP: dict[str, str] = {"yo": "Yoruba", "wo": "Wolof", "ff": "Fula"}
 
     MODEL_PATH: str = os.path.join("backend", "data", "models", "langid_model.joblib")
 
@@ -46,14 +42,25 @@ class LanguageIdentificationService:
         if os.path.exists(self.MODEL_PATH):
             try:
                 import joblib
-                self.model = joblib.load(self.MODEL_PATH)
-                logger.info("Modèle LangID chargé avec succès depuis %s", self.MODEL_PATH)
-            except Exception as err:
-                logger.warning("Échec du chargement du modèle LangID (%s). Utilisation du moteur par défaut.", err)
-        else:
-            logger.info("Fichier de modèle LangID non trouvé à '%s'. Utilisation du moteur heuristique.", self.MODEL_PATH)
 
-    def predict_language_from_bytes(self, audio_bytes: bytes) -> LanguagePredictResponse:
+                self.model = joblib.load(self.MODEL_PATH)
+                logger.info(
+                    "Modèle LangID chargé avec succès depuis %s", self.MODEL_PATH
+                )
+            except Exception as err:
+                logger.warning(
+                    "Échec du chargement du modèle LangID (%s). Utilisation du moteur par défaut.",
+                    err,
+                )
+        else:
+            logger.info(
+                "Fichier de modèle LangID non trouvé à '%s'. Utilisation du moteur heuristique.",
+                self.MODEL_PATH,
+            )
+
+    def predict_language_from_bytes(
+        self, audio_bytes: bytes
+    ) -> LanguagePredictResponse:
         """
         Prédit la langue à partir des octets audio fournis.
 
@@ -87,7 +94,9 @@ class LanguageIdentificationService:
         # Normalisation des probabilités
         total_prob = sum(probabilities_dict.values())
         if total_prob > 0:
-            probabilities_dict = {k: round(v / total_prob, 4) for k, v in probabilities_dict.items()}
+            probabilities_dict = {
+                k: round(v / total_prob, 4) for k, v in probabilities_dict.items()
+            }
 
         # Détermination de la langue gagnante
         best_code = max(probabilities_dict, key=probabilities_dict.get)
@@ -102,10 +111,10 @@ class LanguageIdentificationService:
             confidence=best_confidence,
             probabilities=probabilities_dict,
             inference_time_ms=inference_time_ms,
-            audio_duration_seconds=duration
+            audio_duration_seconds=duration,
         )
 
-    def _predict_heuristic(self, features: np.ndarray) -> Dict[str, float]:
+    def _predict_heuristic(self, features: np.ndarray) -> dict[str, float]:
         """
         Moteur de prédiction heuristique basé sur la signature spectrale.
         Utilisé lorsque le fichier de poids .joblib n'est pas encore généré.

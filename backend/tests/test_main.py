@@ -37,11 +37,9 @@ def test_health_endpoint() -> None:
     assert data["status"] == "healthy"
 
 
-@pytest.mark.parametrize("endpoint", [
-    "/audio/upload",
-    "/asr/transcribe",
-    "/retrieval/search"
-])
+@pytest.mark.parametrize(
+    "endpoint", ["/audio/upload", "/asr/transcribe", "/retrieval/search"]
+)
 def test_stub_endpoints_return_501(endpoint: str) -> None:
     """
     Vérifie que les endpoints non encore implémentés renvoient un code HTTP 501 Not Implemented.

@@ -10,7 +10,7 @@ router = APIRouter(prefix="/audio", tags=["Audio Ingestion"])
 @router.post(
     "/upload",
     summary="Téléversement et enregistrement d'un fichier audio",
-    description="Endpoint pour la réception des flux audio enregistrés depuis l'interface micro."
+    description="Endpoint pour la réception des flux audio enregistrés depuis l'interface micro.",
 )
 async def upload_audio() -> None:
     """
@@ -23,5 +23,5 @@ async def upload_audio() -> None:
     """
     raise HTTPException(
         status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="La fonctionnalité d'upload audio sera développée dans une prochaine mission."
+        detail="La fonctionnalité d'upload audio sera développée dans une prochaine mission.",
     )

@@ -6,7 +6,7 @@ Zero Crossing Rate, Chroma) pour les modèles de classification de langue.
 """
 
 import io
-from typing import Dict, Tuple, Optional
+
 import numpy as np
 
 
@@ -20,9 +20,8 @@ class AudioProcessor:
 
     @staticmethod
     def load_audio_bytes(
-        audio_bytes: bytes,
-        target_sr: int = DEFAULT_SAMPLE_RATE
-    ) -> Tuple[np.ndarray, int]:
+        audio_bytes: bytes, target_sr: int = DEFAULT_SAMPLE_RATE
+    ) -> tuple[np.ndarray, int]:
         """
         Charge et rééchantillonne des octets audio bruts en tableau NumPy mono.
 
@@ -54,13 +53,13 @@ class AudioProcessor:
 
         except Exception as err:
             # Fallback en cas d'erreur de décodage audio : génération d'un signal fictif pour secours
-            raise ValueError(f"Impossible de décoder le fichier audio : {str(err)}") from err
+            raise ValueError(
+                f"Impossible de décoder le fichier audio : {err!s}"
+            ) from err
 
     @classmethod
     def extract_features(
-        cls,
-        signal: np.ndarray,
-        sr: int = DEFAULT_SAMPLE_RATE
+        cls, signal: np.ndarray, sr: int = DEFAULT_SAMPLE_RATE
     ) -> np.ndarray:
         """
         Extrait un vecteur de caractéristiques acoustiques concaténées.
@@ -108,18 +107,27 @@ class AudioProcessor:
             chroma_std = np.std(chroma, axis=1)
 
             # Concaténation de l'ensemble des descripteurs
-            features = np.hstack([
-                mfcc_mean, mfcc_std,
-                centroid_mean, centroid_std,
-                rolloff_mean, rolloff_std,
-                zcr_mean, zcr_std,
-                chroma_mean, chroma_std
-            ])
+            features = np.hstack(
+                [
+                    mfcc_mean,
+                    mfcc_std,
+                    centroid_mean,
+                    centroid_std,
+                    rolloff_mean,
+                    rolloff_std,
+                    zcr_mean,
+                    zcr_std,
+                    chroma_mean,
+                    chroma_std,
+                ]
+            )
 
             return features.astype(np.float32)
 
         except Exception as err:
-            raise RuntimeError(f"Erreur lors de l'extraction des caractéristiques : {str(err)}") from err
+            raise RuntimeError(
+                f"Erreur lors de l'extraction des caractéristiques : {err!s}"
+            ) from err
 
     @staticmethod
     def get_duration(signal: np.ndarray, sr: int = DEFAULT_SAMPLE_RATE) -> float:
