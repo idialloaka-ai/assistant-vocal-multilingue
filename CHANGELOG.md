@@ -7,6 +7,15 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-07-24
+
+### Ajouté
+- Schémas Pydantic d'identification de la langue (`backend/app/schemas/langid.py`).
+- Module d'extraction des caractéristiques acoustiques MFCC, Spectral Centroid, Rolloff, ZCR, Chroma (`backend/app/utils/audio_processor.py`).
+- Service métier `LanguageIdentificationService` (`backend/app/services/langid_service.py`) supportant le Yoruba (`yo`), Wolof (`wo`) et Fula (`ff`).
+- Implémentation fonctionnelle de l'endpoint `POST /langid/predict` (`backend/app/api/routes/langid.py`).
+- Suite de tests unitaires et d'intégration (`backend/tests/test_langid.py`).
+
 ## [0.3.0] - 2026-07-24
 
 ### Ajouté

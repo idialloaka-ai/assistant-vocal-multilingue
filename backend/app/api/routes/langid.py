@@ -2,26 +2,55 @@
 Routeur d'identification automatique de la langue (Language ID).
 """
 
-from fastapi import APIRouter, HTTPException, status
+from fastapi import APIRouter, File, UploadFile, HTTPException, status
+
+try:
+    from app.schemas.langid import LanguagePredictResponse
+    from app.services.langid_service import langid_service
+except ImportError:
+    from backend.app.schemas.langid import LanguagePredictResponse
+    from backend.app.services.langid_service import langid_service
 
 router = APIRouter(prefix="/langid", tags=["Language Identification"])
 
 
 @router.post(
     "/predict",
+    response_model=LanguagePredictResponse,
+    status_code=status.HTTP_200_OK,
     summary="Identification de la langue d'un extrait audio",
-    description="Prédit la langue (Yoruba, Wolof ou Fula) à partir d'un échantillon audio."
+    description="Prédit la langue (Yoruba, Wolof ou Fula) et retourne les probabilités à partir d'un fichier audio servi."
 )
-async def predict_language() -> None:
+async def predict_language(
+    file: UploadFile = File(..., description="Fichier audio au format WAV, MP3, FLAC ou OGG")
+) -> LanguagePredictResponse:
     """
-    Prédiction de la langue parlée.
+    Prédiction de la langue parlée dans le fichier audio envoyé.
+    """
+    if not file or not file.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Un fichier audio valide doit être fourni."
+        )
 
-    TODO (Mission 3 - IA) :
-    - Extraction des caractéristiques spectrales / MFCC / Mel-spectrogrammes.
-    - Passage du vecteur dans le modèle de classification (Scikit-learn / PyTorch).
-    - Retour de la langue prédite ('yo', 'wo', 'ff') et du niveau de confiance.
-    """
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail="La fonctionnalité d'identification de langue sera développée dans la Mission 3 IA."
-    )
+    try:
+        audio_bytes = await file.read()
+        if not audio_bytes:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Le fichier audio fourni est vide."
+            )
+
+        result = langid_service.predict_language_from_bytes(audio_bytes)
+        return result
+
+    except ValueError as val_err:
+        raise HTTPException(
+            status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+            detail=str(val_err)
+        ) from val_err
+    except Exception as err:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Erreur lors du traitement du fichier audio : {str(err)}"
+        ) from err

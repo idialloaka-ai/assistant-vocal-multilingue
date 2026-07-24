@@ -107,7 +107,7 @@ assistant-vocal-multilingue/
 - [x] **Mission 1 : Initialisation & Architecture** (Structure, règles Git, documentation, configurations)
 - [x] **Mission 2 : Exploration & Préparation des Données** (Chargement & analyse de Google FLEURS Yoruba/Wolof/Fula)
 - [x] **Mission 3 : Socle Backend FastAPI** (Configuration, routes de santé, stubs 501, logging & tests)
-- [ ] **Mission 4 : Module Identification de Langue** (Extraction de caractéristiques & Classifieur)
+- [x] **Mission 4 : Module Identification de Langue** (Extraction de caractéristiques & Classifieur)
 - [ ] **Mission 5 : Intégration ASR Whisper** (Pipeline de transcription automatique)
 - [ ] **Mission 6 : Module RAG & FAISS** (Embeddings multilingues & recherche vectorielle)
 - [ ] **Mission 7 : Application Frontend React** (Interface interactive & enregistrement audio)
