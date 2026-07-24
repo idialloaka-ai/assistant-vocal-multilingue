@@ -38,6 +38,26 @@ Le projet a pour ambition de briser les barrières linguistiques et technologiqu
 
 ---
 
+## 📊 Exploration des Données (Dataset Google FLEURS)
+
+Le projet s'appuie sur le jeu de données officiel **Google FLEURS** (`google/fleurs`), corpus audio multilingue haute fidélité (16 kHz mono) annoté en texte.
+
+### Langues Sélectionnées et Codes BCP-47 :
+- 🇳🇬 **Yoruba (`yo_ng`)** : 3 885 échantillons audio (~14.5 heures au total).
+- 🇸🇳 **Wolof (`wo_sn`)** : 3 155 échantillons audio (~11.9 heures au total).
+- 🇸🇳 **Fula (`ff_sn`)** : 3 395 échantillons audio (~12.8 heures au total).
+
+### Justification des Langues :
+Ces trois langues représentent plus de 80 millions de locuteurs en Afrique de l'Ouest. La combinaison de variantes nigérianes (`yo_ng`) et sénégalaises (`wo_sn`, `ff_sn`) permet d'évaluer la robustesse des modèles face à des zones géographiques et acoustiques variées.
+
+### Synthèse des Données :
+- **Total général** : 10 435 extraits audio parallèles pour une durée cumulée de **~39.2 heures**.
+- **Format audio** : 16 000 Hz, mono, float32 (directement compatible avec OpenAI Whisper).
+- **Durée moyenne des audios** : 13.5 secondes par extrait.
+- **Rapport de synthèse détaillé** : Consulter [`backend/docs/dataset_summary.md`](backend/docs/dataset_summary.md) et le notebook d'exploration [`backend/notebooks/01_dataset_exploration.ipynb`](backend/notebooks/01_dataset_exploration.ipynb).
+
+---
+
 ## 🛠️ Stack Technique
 
 | Domaine | Technologies Utilisées |
@@ -60,12 +80,13 @@ assistant-vocal-multilingue/
 │   ├── app/                  # Application FastAPI
 │   │   ├── api/              # Endpoints REST & WebSockets
 │   │   ├── core/             # Configuration, Sécurité, Logging
-│   │   ├── services/         # Services IA (Language ID, Whisper ASR, FAISS, GenAI)
+│   │   ├── services/         # Services IA (data_loader.py, Language ID, Whisper ASR, FAISS)
 │   │   ├── models/           # Entités métier internes
 │   │   ├── schemas/          # Schémas de validation Pydantic
 │   │   └── utils/            # Prétraitement audio & helpers
 │   ├── data/                 # Jeux de données bruts/transformés & Index FAISS
-│   ├── notebooks/            # Notebooks Jupyter d'exploration et de fine-tuning
+│   ├── docs/                 # Documentation technique du dataset (dataset_summary.md)
+│   ├── notebooks/            # Notebooks Jupyter (01_dataset_exploration.ipynb)
 │   ├── scripts/              # Scripts d'automatisation et d'évaluation
 │   └── tests/                # Suite de tests unitaires et d'intégration
 ├── frontend/                 # Application Frontend React
@@ -90,7 +111,7 @@ assistant-vocal-multilingue/
 ## 🗺️ Roadmap de Développement
 
 - [x] **Mission 1 : Initialisation & Architecture** (Structure, règles Git, documentation, configurations)
-- [ ] **Mission 2 : Exploration & Préparation des Données** (Chargement Google FLEURS Yoruba/Wolof/Fula)
+- [x] **Mission 2 : Exploration & Préparation des Données** (Chargement & analyse de Google FLEURS Yoruba/Wolof/Fula)
 - [ ] **Mission 3 : Identification de Langue** (Extraction de caractéristiques & Classifieur)
 - [ ] **Mission 4 : Intégration ASR Whisper** (Pipeline de transcription automatique)
 - [ ] **Mission 5 : Module RAG & FAISS** (Embeddings multilingues & recherche vectorielle)
