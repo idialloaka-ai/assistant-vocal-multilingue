@@ -7,6 +7,16 @@ et ce projet adhère au [Semantic Versioning](https://semver.org/lang/fr/).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-07-24
+
+### Ajouté
+- Configuration du framework web React 18 avec Vite, TailwindCSS et PostCSS (`vite.config.js`, `tailwind.config.js`, `postcss.config.js`).
+- Composant `Sidebar.jsx` responsive avec branding Kasa, navigation et statut système.
+- Layout principal `MainLayout.jsx` et routage SPA avec React Router (`App.jsx`).
+- Page `Home.jsx` : Titre "Kasa", sous-titre "Assistant vocal multilingue", zone d'importation audio, boutons "Choisir un fichier" et "Enregistrer", et zone de cartes de résultats ("En attente...").
+- Page `Settings.jsx` avec les sélecteurs de modèle Whisper (pré-entraîné / fine-tuné) et de langues (Yoruba, Wolof, Fula).
+- Pages `Transcription.jsx`, `History.jsx` et `About.jsx`.
+
 ## [0.4.0] - 2026-07-24
 
 ### Ajouté
