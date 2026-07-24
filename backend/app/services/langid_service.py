@@ -10,13 +10,13 @@ from typing import Dict, Tuple, Optional
 import numpy as np
 
 try:
-    from app.core.logging import logger
-    from app.schemas.langid import LanguagePredictResponse
-    from app.utils.audio_processor import AudioProcessor
-except ImportError:
     from backend.app.core.logging import logger
     from backend.app.schemas.langid import LanguagePredictResponse
     from backend.app.utils.audio_processor import AudioProcessor
+except ImportError:
+    from app.core.logging import logger
+    from app.schemas.langid import LanguagePredictResponse
+    from app.utils.audio_processor import AudioProcessor
 
 
 class LanguageIdentificationService:

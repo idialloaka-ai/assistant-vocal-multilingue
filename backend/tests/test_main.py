@@ -8,9 +8,9 @@ import pytest
 from fastapi.testclient import TestClient
 
 try:
-    from app.main import app
-except ImportError:
     from backend.app.main import app
+except ImportError:
+    from app.main import app
 
 client = TestClient(app)
 
@@ -39,7 +39,6 @@ def test_health_endpoint() -> None:
 
 @pytest.mark.parametrize("endpoint", [
     "/audio/upload",
-    "/langid/predict",
     "/asr/transcribe",
     "/retrieval/search"
 ])

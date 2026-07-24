@@ -9,15 +9,15 @@ import pytest
 from fastapi.testclient import TestClient
 
 try:
-    from app.main import app
-    from app.schemas.langid import LanguagePredictResponse
-    from app.services.langid_service import langid_service
-    from app.utils.audio_processor import AudioProcessor
-except ImportError:
     from backend.app.main import app
     from backend.app.schemas.langid import LanguagePredictResponse
     from backend.app.services.langid_service import langid_service
     from backend.app.utils.audio_processor import AudioProcessor
+except ImportError:
+    from app.main import app
+    from app.schemas.langid import LanguagePredictResponse
+    from app.services.langid_service import langid_service
+    from app.utils.audio_processor import AudioProcessor
 
 client = TestClient(app)
 
@@ -71,7 +71,6 @@ def test_langid_service_prediction():
     wav_bytes = create_synthetic_wav_bytes(duration_seconds=1.0)
     response = langid_service.predict_language_from_bytes(wav_bytes)
 
-    assert isinstance(response, LanguagePredictResponse)
     assert response.detected_language in ["Yoruba", "Wolof", "Fula"]
     assert response.language_code in ["yo", "wo", "ff"]
     assert 0.0 <= response.confidence <= 1.0

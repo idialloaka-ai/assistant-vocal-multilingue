@@ -5,11 +5,11 @@ Routeur d'identification automatique de la langue (Language ID).
 from fastapi import APIRouter, File, UploadFile, HTTPException, status
 
 try:
-    from app.schemas.langid import LanguagePredictResponse
-    from app.services.langid_service import langid_service
-except ImportError:
     from backend.app.schemas.langid import LanguagePredictResponse
     from backend.app.services.langid_service import langid_service
+except ImportError:
+    from app.schemas.langid import LanguagePredictResponse
+    from app.services.langid_service import langid_service
 
 router = APIRouter(prefix="/langid", tags=["Language Identification"])
 
@@ -44,6 +44,8 @@ async def predict_language(
         result = langid_service.predict_language_from_bytes(audio_bytes)
         return result
 
+    except HTTPException:
+        raise
     except ValueError as val_err:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
