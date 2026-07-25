@@ -8,28 +8,27 @@ export default {
     extend: {
       colors: {
         kasa: {
-          50: '#f0f7ff',
-          100: '#e0effe',
-          200: '#bae0fd',
-          300: '#7cc8fc',
-          400: '#36b0fa',
-          500: '#0c94eb',
-          600: '#0276ca',
-          700: '#035ea4',
-          800: '#075087',
-          900: '#0c4370',
-          950: '#082a4a',
+          bg: '#F6F5F3',
+          sidebar: '#EFECE6',
+          purple: '#EEECFE',
+          purpleText: '#4F46E5',
+          mint: '#E8F8F0',
+          mintText: '#047857',
+          mintDark: '#D1FAE5',
+          slateCard: '#F4F3EF',
+          accentBlack: '#0F172A',
         },
-        slate: {
-          850: '#151e2e',
-        }
+      },
+      borderRadius: {
+        '3xl': '24px',
+        '4xl': '32px',
       },
       fontFamily: {
         sans: ['Inter', 'system-ui', 'sans-serif'],
       },
       boxShadow: {
-        'glass': '0 8px 32px 0 rgba(31, 38, 135, 0.07)',
-        'soft': '0 4px 20px -2px rgba(0, 0, 0, 0.05)',
+        'soft-card': '0 10px 30px -5px rgba(0, 0, 0, 0.03)',
+        'floating-mic': '0 12px 28px -4px rgba(15, 23, 42, 0.35)',
       }
     },
   },

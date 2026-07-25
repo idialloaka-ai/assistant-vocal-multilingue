@@ -1,26 +1,31 @@
 import React, { useState } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
-  Home,
   Mic,
   History as HistoryIcon,
-  Settings,
-  Info,
+  Search as SearchIcon,
+  BarChart3,
+  HelpCircle,
+  Settings as SettingsIcon,
   Menu,
   X,
-  Volume2,
-  Activity
+  SlidersHorizontal,
+  Sparkles
 } from 'lucide-react';
 
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
 
-  const navItems = [
-    { name: 'Accueil', path: '/', icon: Home },
-    { name: 'Transcription', path: '/transcription', icon: Mic },
-    { name: 'Historique', path: '/history', icon: HistoryIcon },
-    { name: 'Paramètres', path: '/settings', icon: Settings },
-    { name: 'À propos', path: '/about', icon: Info },
+  const mainNavItems = [
+    { name: 'Assistant', path: '/', icon: Mic },
+    { name: 'History', path: '/history', icon: HistoryIcon },
+    { name: 'Search', path: '/search', icon: SearchIcon },
+    { name: 'Analytics', path: '/analytics', icon: BarChart3 },
+  ];
+
+  const secondaryNavItems = [
+    { name: 'Help', path: '/about', icon: HelpCircle },
+    { name: 'Settings', path: '/settings', icon: SettingsIcon },
   ];
 
   return (
@@ -28,8 +33,8 @@ export default function Sidebar() {
       {/* Bouton Menu Mobile (Hamburger) */}
       <button
         onClick={() => setIsOpen(!isOpen)}
-        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 rounded-xl bg-white border border-slate-200 text-slate-700 shadow-sm hover:bg-slate-50 transition-colors"
-        aria-label="Basculer le menu"
+        className="lg:hidden fixed top-4 left-4 z-50 p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 shadow-md hover:bg-slate-50 transition-colors"
+        aria-label="Toggle menu"
       >
         {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
@@ -38,31 +43,35 @@ export default function Sidebar() {
       {isOpen && (
         <div
           onClick={() => setIsOpen(false)}
-          className="lg:hidden fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-40"
+          className="lg:hidden fixed inset-0 bg-slate-900/30 backdrop-blur-xs z-40"
         />
       )}
 
-      {/* Barre Latérale principale */}
+      {/* Sidebar principale (Conforme au design des maquettes) */}
       <aside
-        className={`fixed lg:static top-0 left-0 h-full w-64 bg-white border-r border-slate-200/80 z-40 flex flex-col justify-between transition-transform duration-300 ease-in-out ${
+        className={`fixed lg:static top-0 left-0 h-full w-64 bg-kasa-sidebar z-40 flex flex-col justify-between p-6 transition-transform duration-300 ease-in-out border-r border-slate-200/50 ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="p-6">
-          {/* Header & Logo Kasa */}
-          <div className="flex items-center gap-3 pb-6 border-b border-slate-100">
-            <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-kasa-700 to-kasa-500 flex items-center justify-center text-white shadow-md shadow-kasa-500/20">
-              <Volume2 className="w-6 h-6" />
+        <div className="space-y-8">
+          {/* Logo Kasa Header */}
+          <div className="flex items-center gap-3">
+            <div className="w-9 h-9 rounded-xl bg-slate-950 flex items-center justify-center text-white shadow-sm">
+              <SlidersHorizontal className="w-5 h-5 rotate-90" />
             </div>
             <div>
-              <h1 className="text-xl font-bold text-slate-900 tracking-tight">Kasa</h1>
-              <p className="text-xs font-medium text-slate-500">Assistant Vocal IA</p>
+              <h1 className="text-xl font-bold text-slate-950 tracking-tight leading-none">
+                Kasa
+              </h1>
+              <p className="text-[11px] font-medium text-slate-500 mt-1">
+                Multilingual Voice AI
+              </p>
             </div>
           </div>
 
-          {/* Liens de Navigation */}
-          <nav className="mt-6 space-y-1.5">
-            {navItems.map((item) => {
+          {/* Navigation Principale */}
+          <nav className="space-y-1.5 pt-2">
+            {mainNavItems.map((item) => {
               const Icon = item.icon;
               return (
                 <NavLink
@@ -70,16 +79,16 @@ export default function Sidebar() {
                   to={item.path}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    `flex items-center gap-3.5 px-4 py-3 rounded-2xl text-sm font-medium transition-all duration-200 ${
                       isActive
-                        ? 'bg-kasa-50 text-kasa-700 font-semibold shadow-sm border border-kasa-100'
-                        : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900'
+                        ? 'bg-kasa-purple text-slate-950 font-semibold shadow-xs'
+                        : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
                     }`
                   }
                 >
                   {({ isActive }) => (
                     <>
-                      <Icon className={`w-5 h-5 ${isActive ? 'text-kasa-600' : 'text-slate-400'}`} />
+                      <Icon className={`w-4 h-4 ${isActive ? 'text-slate-950' : 'text-slate-500'}`} />
                       <span>{item.name}</span>
                     </>
                   )}
@@ -89,15 +98,58 @@ export default function Sidebar() {
           </nav>
         </div>
 
-        {/* Indicateur de Statut Système dans la Sidebar */}
-        <div className="p-4 m-4 rounded-xl bg-slate-50 border border-slate-200/60">
-          <div className="flex items-center gap-2 mb-1">
-            <Activity className="w-4 h-4 text-emerald-500 animate-pulse" />
-            <span className="text-xs font-semibold text-slate-700">Moteur Backend API</span>
-          </div>
-          <p className="text-xs text-slate-500">FastAPI & LangID actifs</p>
-          <div className="mt-2 text-[10px] uppercase tracking-wider font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full inline-block">
-            Système opérationnel
+        {/* Section Bas de Sidebar */}
+        <div className="space-y-6">
+          {/* Navigation Secondaire (Help, Settings) */}
+          <nav className="space-y-1">
+            {secondaryNavItems.map((item) => {
+              const Icon = item.icon;
+              return (
+                <NavLink
+                  key={item.path}
+                  to={item.path}
+                  onClick={() => setIsOpen(false)}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200 ${
+                      isActive
+                        ? 'bg-kasa-purple text-slate-950 font-semibold'
+                        : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'
+                    }`
+                  }
+                >
+                  <Icon className="w-4 h-4 text-slate-500" />
+                  <span>{item.name}</span>
+                </NavLink>
+              );
+            })}
+          </nav>
+
+          {/* Bouton Noir "Start Conversation" */}
+          <NavLink
+            to="/transcription"
+            onClick={() => setIsOpen(false)}
+            className="w-full py-3 px-4 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-medium text-xs tracking-wide shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95 text-center"
+          >
+            <span>Start Conversation</span>
+          </NavLink>
+
+          {/* Profil utilisateur (Amara Koné) */}
+          <div className="flex items-center gap-3 pt-2 border-t border-slate-300/40">
+            <div className="w-8 h-8 rounded-full bg-slate-300 flex items-center justify-center text-slate-700 font-bold text-xs overflow-hidden">
+              <img
+                src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
+                alt="Amara Koné"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
+              />
+              AK
+            </div>
+            <div className="text-left leading-tight">
+              <p className="text-xs font-semibold text-slate-900">Amara Koné</p>
+              <p className="text-[10px] text-slate-500">Lead Researcher</p>
+            </div>
           </div>
         </div>
       </aside>

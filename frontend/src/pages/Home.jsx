@@ -1,143 +1,149 @@
-import React, { useState } from 'react';
-import { UploadCloud, Mic, Globe, Percent, FileText, Database, Sparkles, AudioWaveform } from 'lucide-react';
+import React from 'react';
+import { NavLink } from 'react-router-dom';
+import { Mic, Languages, ArrowRight, Clock, Lightbulb } from 'lucide-react';
 
 export default function Home() {
-  const [selectedFile, setSelectedFile] = useState(null);
+  const recentConversations = [
+    {
+      id: 1,
+      title: 'Wolof to English Translation',
+      snippet: '"Nan nga tudd? - What is your name?"',
+      time: '2m ago',
+      icon: Languages,
+    },
+    {
+      id: 2,
+      title: 'Schedule Meeting',
+      snippet: '"Remind me to call the market vendors tomorrow..."',
+      time: '1h ago',
+      icon: Clock,
+    },
+  ];
 
-  const handleFileChange = (e) => {
-    if (e.target.files && e.target.files[0]) {
-      setSelectedFile(e.target.files[0]);
-    }
-  };
+  const suggestedQueries = [
+    { text: 'Translate this text', bg: 'bg-[#E8F8F0] text-emerald-950 border-emerald-100' },
+    { text: 'Weather in Dakar', bg: 'bg-[#E0F2FE] text-sky-950 border-sky-100' },
+    { text: 'Play some music', bg: 'bg-[#FEE2E2] text-rose-950 border-rose-100' },
+    { text: 'How do I say Hello in Swahili?', bg: 'bg-[#EEECFE] text-indigo-950 border-indigo-100' },
+  ];
 
   return (
-    <div className="space-y-8 animate-fadeIn">
-      {/* En-tête principal de la page */}
-      <div className="space-y-2">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-kasa-50 border border-kasa-200 text-kasa-700 text-xs font-semibold">
-          <Globe className="w-3.5 h-3.5" />
-          Yoruba • Wolof • Fula
-        </div>
-        <h1 className="text-3xl sm:text-4xl font-extrabold text-slate-900 tracking-tight">
-          Kasa
-        </h1>
-        <p className="text-lg text-slate-600 font-medium">
-          Assistant vocal multilingue
-        </p>
-      </div>
-
-      {/* Zone d'importation audio et boutons d'action */}
-      <div className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-sm space-y-6">
-        <div className="border-2 border-dashed border-slate-200 rounded-xl p-8 text-center hover:border-kasa-400 hover:bg-slate-50/50 transition-all duration-200 group">
-          <div className="w-16 h-16 mx-auto rounded-full bg-kasa-50 flex items-center justify-center text-kasa-600 mb-4 group-hover:scale-105 transition-transform">
-            <UploadCloud className="w-8 h-8" />
+    <div className="space-y-12 animate-fadeIn py-4">
+      {/* Visualisation Centrale Microphone Hero */}
+      <div className="flex flex-col items-center text-center space-y-6 pt-4">
+        <div className="relative flex items-center justify-center">
+          {/* Cercles concentriques d'ondes vocales */}
+          <div className="w-56 h-56 rounded-full border border-slate-200/50 flex items-center justify-center animate-pulseSubtle">
+            <div className="w-44 h-44 rounded-full border border-slate-300/60 flex items-center justify-center bg-white shadow-soft-card">
+              <div className="w-24 h-24 rounded-full bg-sky-100/70 flex items-center justify-center text-slate-950 shadow-inner">
+                <Mic className="w-10 h-10 text-slate-950" />
+              </div>
+            </div>
           </div>
-          <h3 className="text-base font-semibold text-slate-800">
-            {selectedFile ? selectedFile.name : "Déposez votre fichier audio ici"}
-          </h3>
-          <p className="text-sm text-slate-500 mt-1">
-            Formats acceptés : WAV, MP3, FLAC, OGG (jusqu'à 50 Mo)
-          </p>
 
-          <input
-            type="file"
-            id="audio-upload"
-            accept="audio/*"
-            onChange={handleFileChange}
-            className="hidden"
-          />
+          {/* Barres pastelles au bas du cercle microphone */}
+          <div className="absolute -bottom-3 flex items-center gap-1">
+            <span className="w-1 h-3 bg-purple-300 rounded-full" />
+            <span className="w-1 h-5 bg-sky-300 rounded-full" />
+            <span className="w-1 h-7 bg-emerald-300 rounded-full" />
+            <span className="w-1 h-4 bg-amber-300 rounded-full" />
+            <span className="w-1 h-6 bg-rose-300 rounded-full" />
+          </div>
         </div>
 
-        {/* Boutons d'actions requises par le cahier des charges */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-          <label
-            htmlFor="audio-upload"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-kasa-600 hover:bg-kasa-700 text-white font-medium text-sm shadow-md shadow-kasa-600/20 flex items-center justify-center gap-2 cursor-pointer transition-all duration-200 active:scale-95"
-          >
-            <UploadCloud className="w-4 h-4" />
-            <span>Choisir un fichier</span>
-          </label>
+        {/* Titre Principal */}
+        <div className="space-y-3">
+          <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
+            How can I help you today?
+          </h1>
 
-          <button
-            type="button"
-            className="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-medium text-sm shadow-md shadow-slate-900/10 flex items-center justify-center gap-2 transition-all duration-200 active:scale-95"
-          >
-            <Mic className="w-4 h-4 text-rose-400 animate-pulse" />
-            <span>Enregistrer</span>
-          </button>
+          {/* Badge Langue détectée */}
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200/50 text-slate-800 text-xs font-semibold">
+            <Languages className="w-3.5 h-3.5 text-slate-600" />
+            <span>Detected Language: <strong className="font-bold">Auto-detecting...</strong></span>
+          </div>
         </div>
       </div>
 
-      {/* Zone de Résultats (Cartes du modèle) */}
-      <div className="space-y-4">
-        <h2 className="text-xl font-bold text-slate-900 tracking-tight flex items-center gap-2">
-          <AudioWaveform className="w-5 h-5 text-kasa-600" />
-          <span>Zone de Résultats</span>
-        </h2>
+      {/* Grille des Sections : Conversations Récents (Gauche) & Suggestions/Astuce (Droite) */}
+      <div className="grid grid-cols-12 gap-6 max-w-5xl mx-auto">
+        {/* Colonne Gauche : Recent Conversations */}
+        <div className="col-span-12 lg:col-span-7 bg-white rounded-3xl p-7 border border-slate-200/60 shadow-soft-card space-y-6">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-extrabold text-slate-950 tracking-tight">
+              Recent Conversations
+            </h2>
+            <NavLink
+              to="/history"
+              className="text-xs font-bold text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors"
+            >
+              <span>View All</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </NavLink>
+          </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {/* Carte 1 : Langue détectée */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Langue détectée
-              </span>
-              <Globe className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-lg font-bold text-slate-400 italic">
-              En attente...
+          {/* Liste des conversations */}
+          <div className="space-y-3">
+            {recentConversations.map((item) => {
+              const Icon = item.icon;
+              return (
+                <div
+                  key={item.id}
+                  className="p-4 rounded-2xl bg-[#F4F3EF] hover:bg-[#EFECE6] transition-colors flex items-start gap-4 cursor-pointer"
+                >
+                  <div className="w-10 h-10 rounded-full bg-white flex items-center justify-center text-slate-700 shrink-0 shadow-xs">
+                    <Icon className="w-4 h-4 text-slate-800" />
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center justify-between">
+                      <h3 className="text-sm font-bold text-slate-900 truncate">
+                        {item.title}
+                      </h3>
+                      <span className="text-xs text-slate-400 font-medium">
+                        {item.time}
+                      </span>
+                    </div>
+                    <p className="text-xs text-slate-500 italic truncate mt-0.5">
+                      {item.snippet}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Colonne Droite : SUGGESTED & Pro Tip */}
+        <div className="col-span-12 lg:col-span-5 space-y-6">
+          {/* Carte SUGGESTED */}
+          <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft-card space-y-4">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
+              SUGGESTED
+            </span>
+
+            <div className="flex flex-col gap-2.5">
+              {suggestedQueries.map((query, idx) => (
+                <button
+                  key={idx}
+                  type="button"
+                  className={`w-full text-left px-4 py-2.5 rounded-2xl text-xs font-semibold border transition-all hover:scale-[1.01] active:scale-[0.99] ${query.bg}`}
+                >
+                  "{query.text}"
+                </button>
+              ))}
             </div>
           </div>
 
-          {/* Carte 2 : Score de confiance */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Score de confiance
-              </span>
-              <Percent className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-lg font-bold text-slate-400 italic">
-              En attente...
-            </div>
-          </div>
-
-          {/* Carte 3 : Transcription */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Transcription
-              </span>
-              <FileText className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-lg font-bold text-slate-400 italic">
-              En attente...
-            </div>
-          </div>
-
-          {/* Carte 4 : Résultats FAISS */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Résultats FAISS
-              </span>
-              <Database className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-lg font-bold text-slate-400 italic">
-              En attente...
-            </div>
-          </div>
-
-          {/* Carte 5 : Réponse IA */}
-          <div className="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-sm space-y-3 md:col-span-2 lg:col-span-2">
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                Réponse IA
-              </span>
-              <Sparkles className="w-4 h-4 text-slate-400" />
-            </div>
-            <div className="text-lg font-bold text-slate-400 italic">
-              En attente...
+          {/* Carte Pro Tip */}
+          <div className="bg-slate-950 rounded-3xl p-7 text-white shadow-lg relative overflow-hidden space-y-2">
+            <h3 className="text-xl font-bold tracking-tight text-white">
+              Pro Tip
+            </h3>
+            <p className="text-xs text-slate-300 leading-relaxed max-w-[85%] font-medium">
+              Hold the spacebar to instantly start listening from anywhere.
+            </p>
+            <div className="absolute right-3 bottom-3 opacity-15 text-white">
+              <Lightbulb className="w-16 h-16" />
             </div>
           </div>
         </div>
