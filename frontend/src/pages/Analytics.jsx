@@ -18,15 +18,15 @@ export default function Analytics() {
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-black text-slate-950 tracking-tight">
-            Project Statistics
+            Statistiques du Projet
           </h1>
         </div>
 
         <div className="flex items-center gap-3">
-          <button className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+          <button className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors" title="Notifications">
             <Bell className="w-4 h-4" />
           </button>
-          <button className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors">
+          <button className="p-2.5 rounded-full bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 transition-colors" title="Paramètres">
             <SettingsIcon className="w-4 h-4" />
           </button>
         </div>
@@ -37,7 +37,7 @@ export default function Analytics() {
         {/* Carte MACRO-F1 SCORE */}
         <div className="col-span-12 md:col-span-4 bg-white rounded-3xl p-7 border border-slate-200/60 shadow-soft-card flex flex-col justify-between items-center text-center space-y-4">
           <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            MACRO-F1 SCORE
+            SCORE MACRO-F1
           </span>
 
           <div className="relative w-44 h-24 flex items-end justify-center">
@@ -50,7 +50,7 @@ export default function Analytics() {
           </div>
 
           <p className="text-xs text-slate-500 font-medium max-w-[85%] leading-relaxed pt-2">
-            Superior accuracy across all low-resource language clusters.
+            Précision supérieure sur l'ensemble des clusters de langues peu dotées.
           </p>
         </div>
 
@@ -59,14 +59,14 @@ export default function Analytics() {
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-2xl font-extrabold text-slate-950 tracking-tight">
-                Recall@k Metrics
+                Métriques Recall@k
               </h3>
               <p className="text-xs text-slate-500 font-medium mt-0.5">
-                Retrieval module performance
+                Performance du module de recherche vectorielle FAISS
               </p>
             </div>
             <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-800 font-bold text-xs border border-emerald-100">
-              v2.4 Baseline
+              Baseline v2.4
             </span>
           </div>
 
@@ -97,10 +97,10 @@ export default function Analytics() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <h3 className="text-2xl font-extrabold text-slate-950 tracking-tight">
-              WER/CER Benchmarks
+              Benchmarks WER/CER
             </h3>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Comparing Word/Character Error Rates across target languages
+              Comparaison des taux d'erreur par mots et caractères selon les langues cibles
             </p>
           </div>
 
@@ -143,13 +143,13 @@ export default function Analytics() {
         {/* Carte Speaker Demographics */}
         <div className="col-span-12 md:col-span-6 bg-white rounded-3xl p-7 border border-slate-200/60 shadow-soft-card space-y-5">
           <h3 className="text-xl font-extrabold text-slate-950 tracking-tight">
-            Speaker Demographics
+            Démographie des Locuteurs
           </h3>
 
           <div className="space-y-3.5 text-xs font-semibold text-slate-800">
             <div className="space-y-1">
               <div className="flex justify-between">
-                <span>Age: 18-24</span>
+                <span>Âge : 18-24</span>
                 <span className="font-bold text-slate-950">34%</span>
               </div>
               <div className="w-full bg-slate-100 h-2 rounded-full">
@@ -159,7 +159,7 @@ export default function Analytics() {
 
             <div className="space-y-1">
               <div className="flex justify-between">
-                <span>Age: 25-44</span>
+                <span>Âge : 25-44</span>
                 <span className="font-bold text-slate-950">48%</span>
               </div>
               <div className="w-full bg-slate-100 h-2 rounded-full">
@@ -169,7 +169,7 @@ export default function Analytics() {
 
             <div className="space-y-1">
               <div className="flex justify-between">
-                <span>Age: 45+</span>
+                <span>Âge : 45+</span>
                 <span className="font-bold text-slate-950">18%</span>
               </div>
               <div className="w-full bg-slate-100 h-2 rounded-full">
@@ -185,7 +185,7 @@ export default function Analytics() {
               <span className="w-7 h-7 rounded-full bg-emerald-500 border-2 border-white flex items-center justify-center text-[10px] font-bold text-white">C</span>
             </div>
             <p className="text-[11px] font-medium text-slate-500">
-              Verified voice samples from <strong className="text-slate-900">2,400+ participants</strong>
+              Échantillons vocaux vérifiés auprès de <strong className="text-slate-900">2 400+ participants</strong>
             </p>
           </div>
         </div>
@@ -194,23 +194,23 @@ export default function Analytics() {
         <div className="col-span-12 md:col-span-6 bg-white rounded-3xl p-7 border border-slate-200/60 shadow-soft-card space-y-4">
           <div>
             <h3 className="text-xl font-extrabold text-slate-950 tracking-tight">
-              Inference Clusters
+              Clusters d'Inférence
             </h3>
             <p className="text-xs text-slate-500 font-medium mt-0.5">
-              Real-time usage density across regions
+              Densité d'utilisation en temps réel par région
             </p>
           </div>
 
           <div className="rounded-2xl border border-slate-200/80 overflow-hidden relative bg-slate-100 h-44 flex items-center justify-center">
             <img
               src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=600&q=80"
-              alt="Map background"
+              alt="Carte géographique"
               className="w-full h-full object-cover opacity-60 grayscale"
             />
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="px-4 py-2 rounded-full bg-slate-950 text-white text-xs font-bold flex items-center gap-2 shadow-lg">
                 <MapPin className="w-4 h-4 text-emerald-400" />
-                <span>Lagos Cluster Active</span>
+                <span>Cluster Lagos Actif</span>
               </div>
             </div>
           </div>

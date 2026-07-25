@@ -9,9 +9,9 @@ export default function Search() {
       langBg: 'bg-amber-100/70 text-amber-900',
       matchScore: '98%',
       quote: '"Iye owo isu ni Lagos ti n lo soke lati igba ti ose koja, eyi ni n fa ifura..."',
-      translation: 'Translation: "Yam prices in Lagos have been increasing since last week, causing..."',
+      translation: 'Traduction : "Le prix de l\'igname à Lagos a augmenté depuis la semaine dernière, entraînant..."',
       duration: '0:42',
-      source: 'Lagos News',
+      source: 'Actualités Lagos',
     },
     {
       id: 2,
@@ -19,9 +19,9 @@ export default function Search() {
       langBg: 'bg-sky-100/70 text-sky-900',
       matchScore: '85%',
       quote: '"Li am solo ci jaayu Lagos tay mooy ni ñu ngi wone ne iye owo isu..."',
-      translation: 'Translation: "The key thing in Lagos trading today is showing that yam prices are..."',
+      translation: 'Traduction : "L\'élément clé du commerce à Lagos aujourd\'hui montre que les prix de l\'igname sont..."',
       duration: '1:15',
-      source: 'Regional Feed',
+      source: 'Flux Régional',
     },
   ];
 
@@ -35,26 +35,26 @@ export default function Search() {
         </div>
 
         <h1 className="text-3xl font-black text-slate-950 tracking-tight">
-          Results for: <span className="italic font-serif font-normal text-slate-800">"Market prices in Lagos today"</span>
+          Résultats pour : <span className="italic font-serif font-normal text-slate-800">"Prix du marché à Lagos aujourd'hui"</span>
         </h1>
 
         <div className="flex items-center gap-3">
           <span className="px-3 py-1 rounded-full bg-sky-100 text-sky-900 font-bold text-xs">
-            ● English Detected
+            ● Anglais Détecté
           </span>
           <span className="px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 font-bold text-xs">
-            ● 12 matches found
+            ● 12 correspondances trouvées
           </span>
         </div>
       </div>
 
       {/* Grille principale : Filtres (Gauche) + Résultats FAISS/RAG (Droite) */}
       <div className="grid grid-cols-12 gap-6">
-        {/* Colonne Gauche : FILTERS */}
+        {/* Colonne Gauche : FILTRES */}
         <div className="col-span-12 md:col-span-4 lg:col-span-3 bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft-card space-y-6 self-start">
           <div className="flex items-center justify-between">
             <span className="text-xs font-extrabold uppercase tracking-wider text-slate-900">
-              FILTERS
+              FILTRES
             </span>
             <Sliders className="w-4 h-4 text-slate-500" />
           </div>
@@ -62,7 +62,7 @@ export default function Search() {
           {/* Filtre Langues */}
           <div className="space-y-3">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              LANGUAGE
+              LANGUES
             </span>
 
             <div className="space-y-2.5 text-xs font-semibold text-slate-800">
@@ -96,12 +96,12 @@ export default function Search() {
           {/* Slider Pertinence */}
           <div className="space-y-3 pt-2 border-t border-slate-100">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              RELEVANCY
+              PERTINENCE
             </span>
             <input type="range" min="0" max="100" defaultValue="75" className="w-full accent-slate-950 h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer" />
             <div className="flex justify-between text-[10px] font-bold text-slate-400">
-              <span>High Priority</span>
-              <span>All</span>
+              <span>Haute Priorité</span>
+              <span>Toutes</span>
             </div>
           </div>
         </div>
@@ -118,7 +118,7 @@ export default function Search() {
                       {item.language}
                     </span>
                     <span className="text-xs font-extrabold text-emerald-600">
-                      ⚡ {item.matchScore} Match
+                      ⚡ {item.matchScore} de Correspondance
                     </span>
                   </div>
 
@@ -138,7 +138,7 @@ export default function Search() {
                       <Play className="w-3.5 h-3.5 fill-current" />
                     </button>
                     <div>
-                      <p className="text-xs font-bold text-slate-900">Listen Original</p>
+                      <p className="text-xs font-bold text-slate-900">Écouter l'Original</p>
                       <p className="text-[10px] text-slate-400 font-medium">{item.duration} • {item.source}</p>
                     </div>
                   </div>
@@ -151,32 +151,32 @@ export default function Search() {
             ))}
           </div>
 
-          {/* Carte Majeure : Quarterly Food Inflation Report (Maquette 3) */}
+          {/* Carte Majeure : Rapport Trimestriel (Maquette 3) */}
           <div className="bg-white rounded-3xl p-7 border border-slate-200/60 shadow-soft-card grid grid-cols-1 md:grid-cols-12 gap-6 items-center">
             <div className="md:col-span-7 space-y-4">
               <div className="flex flex-wrap gap-2">
-                <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[10px] font-bold">English</span>
-                <span className="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">Economics</span>
+                <span className="px-2.5 py-0.5 rounded-md bg-slate-100 text-slate-800 text-[10px] font-bold">Anglais</span>
+                <span className="px-2.5 py-0.5 rounded-md bg-amber-100 text-amber-900 text-[10px] font-bold">Économie</span>
                 <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-900 text-[10px] font-bold flex items-center gap-1">
-                  <CheckCircle2 className="w-3 h-3" /> Expert Analysis
+                  <CheckCircle2 className="w-3 h-3" /> Analyse d'Expert
                 </span>
               </div>
 
               <h3 className="text-2xl font-extrabold text-slate-950 tracking-tight leading-tight">
-                Quarterly Food Inflation Report
+                Rapport Trimestriel sur l'Inflation Alimentaire
               </h3>
 
               <p className="text-xs text-slate-500 leading-relaxed font-medium">
-                Detailed insights into the logistics chain disruptions between northern farms and Lagos distribution centers, specifically affecting tuber crop pricing in the current fiscal month.
+                Analyses détaillées des perturbations de la chaîne logistique entre les fermes du nord et les centres de distribution de Lagos, affectant spécifiquement le prix des tubercules ce mois-ci.
               </p>
 
               <div className="flex items-center gap-3 pt-2">
                 <button className="px-5 py-2.5 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs transition-all shadow-xs">
-                  Full Analysis
+                  Analyse Complète
                 </button>
                 <button className="px-5 py-2.5 rounded-full border border-slate-300 hover:bg-slate-50 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition-colors">
                   <Download className="w-3.5 h-3.5" />
-                  Download PDF
+                  Télécharger PDF
                 </button>
               </div>
             </div>
@@ -184,10 +184,10 @@ export default function Search() {
             <div className="md:col-span-5 rounded-2xl overflow-hidden border border-slate-200 shadow-xs bg-slate-900 text-white p-3 text-center">
               <img
                 src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=600&q=80"
-                alt="Market Analytics Dashboard"
+                alt="Analytique du Marché"
                 className="w-full h-36 object-cover rounded-xl opacity-90"
               />
-              <p className="text-[10px] font-bold tracking-wider uppercase text-slate-400 mt-2">Market Analytics</p>
+              <p className="text-[10px] font-bold tracking-wider uppercase text-slate-400 mt-2">Analytique du Marché</p>
             </div>
           </div>
         </div>

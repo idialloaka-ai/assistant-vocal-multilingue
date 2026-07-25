@@ -6,25 +6,25 @@ export default function Home() {
   const recentConversations = [
     {
       id: 1,
-      title: 'Wolof to English Translation',
-      snippet: '"Nan nga tudd? - What is your name?"',
-      time: '2m ago',
+      title: 'Traduction Wolof vers Français',
+      snippet: '"Nan nga tudd? - Quel est votre nom ?"',
+      time: 'Il y a 2m',
       icon: Languages,
     },
     {
       id: 2,
-      title: 'Schedule Meeting',
-      snippet: '"Remind me to call the market vendors tomorrow..."',
-      time: '1h ago',
+      title: 'Planification de Réunion',
+      snippet: '"Penser à contacter les vendeurs du marché demain..."',
+      time: 'Il y a 1h',
       icon: Clock,
     },
   ];
 
   const suggestedQueries = [
-    { text: 'Translate this text', bg: 'bg-[#E8F8F0] text-emerald-950 border-emerald-100' },
-    { text: 'Weather in Dakar', bg: 'bg-[#E0F2FE] text-sky-950 border-sky-100' },
-    { text: 'Play some music', bg: 'bg-[#FEE2E2] text-rose-950 border-rose-100' },
-    { text: 'How do I say Hello in Swahili?', bg: 'bg-[#EEECFE] text-indigo-950 border-indigo-100' },
+    { text: 'Traduire ce texte', bg: 'bg-[#E8F8F0] text-emerald-950 border-emerald-100' },
+    { text: 'Météo à Dakar', bg: 'bg-[#E0F2FE] text-sky-950 border-sky-100' },
+    { text: 'Lancer de la musique', bg: 'bg-[#FEE2E2] text-rose-950 border-rose-100' },
+    { text: 'Comment dit-on Bonjour en Wolof ?', bg: 'bg-[#EEECFE] text-indigo-950 border-indigo-100' },
   ];
 
   return (
@@ -54,30 +54,30 @@ export default function Home() {
         {/* Titre Principal */}
         <div className="space-y-3">
           <h1 className="text-4xl sm:text-5xl font-extrabold text-slate-950 tracking-tight">
-            How can I help you today?
+            Comment puis-je vous aider aujourd'hui ?
           </h1>
 
           {/* Badge Langue détectée */}
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-200/50 text-slate-800 text-xs font-semibold">
             <Languages className="w-3.5 h-3.5 text-slate-600" />
-            <span>Detected Language: <strong className="font-bold">Auto-detecting...</strong></span>
+            <span>Langue détectée : <strong className="font-bold">Détection automatique...</strong></span>
           </div>
         </div>
       </div>
 
       {/* Grille des Sections : Conversations Récents (Gauche) & Suggestions/Astuce (Droite) */}
       <div className="grid grid-cols-12 gap-6 max-w-5xl mx-auto">
-        {/* Colonne Gauche : Recent Conversations */}
+        {/* Colonne Gauche : Conversations Récentes */}
         <div className="col-span-12 lg:col-span-7 bg-white rounded-3xl p-7 border border-slate-200/60 shadow-soft-card space-y-6">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-extrabold text-slate-950 tracking-tight">
-              Recent Conversations
+              Conversations Récentes
             </h2>
             <NavLink
               to="/history"
               className="text-xs font-bold text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors"
             >
-              <span>View All</span>
+              <span>Voir tout</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </NavLink>
           </div>
@@ -113,12 +113,12 @@ export default function Home() {
           </div>
         </div>
 
-        {/* Colonne Droite : SUGGESTED & Pro Tip */}
+        {/* Colonne Droite : SUGGESTIONS & Astuce Pro */}
         <div className="col-span-12 lg:col-span-5 space-y-6">
-          {/* Carte SUGGESTED */}
+          {/* Carte SUGGESTIONS */}
           <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft-card space-y-4">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              SUGGESTED
+              SUGGESTIONS
             </span>
 
             <div className="flex flex-col gap-2.5">
@@ -134,13 +134,13 @@ export default function Home() {
             </div>
           </div>
 
-          {/* Carte Pro Tip */}
+          {/* Carte Astuce Pro */}
           <div className="bg-slate-950 rounded-3xl p-7 text-white shadow-lg relative overflow-hidden space-y-2">
             <h3 className="text-xl font-bold tracking-tight text-white">
-              Pro Tip
+              Astuce Pro
             </h3>
             <p className="text-xs text-slate-300 leading-relaxed max-w-[85%] font-medium">
-              Hold the spacebar to instantly start listening from anywhere.
+              Maintenez la barre d'espace enfoncée pour lancer instantanément l'écoute vocale depuis n'importe quelle page.
             </p>
             <div className="absolute right-3 bottom-3 opacity-15 text-white">
               <Lightbulb className="w-16 h-16" />

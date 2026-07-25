@@ -9,8 +9,7 @@ import {
   Settings as SettingsIcon,
   Menu,
   X,
-  SlidersHorizontal,
-  Sparkles
+  SlidersHorizontal
 } from 'lucide-react';
 
 export default function Sidebar() {
@@ -18,14 +17,14 @@ export default function Sidebar() {
 
   const mainNavItems = [
     { name: 'Assistant', path: '/', icon: Mic },
-    { name: 'History', path: '/history', icon: HistoryIcon },
-    { name: 'Search', path: '/search', icon: SearchIcon },
-    { name: 'Analytics', path: '/analytics', icon: BarChart3 },
+    { name: 'Historique', path: '/history', icon: HistoryIcon },
+    { name: 'Recherche', path: '/search', icon: SearchIcon },
+    { name: 'Statistiques', path: '/analytics', icon: BarChart3 },
   ];
 
   const secondaryNavItems = [
-    { name: 'Help', path: '/about', icon: HelpCircle },
-    { name: 'Settings', path: '/settings', icon: SettingsIcon },
+    { name: 'Aide & À propos', path: '/about', icon: HelpCircle },
+    { name: 'Paramètres', path: '/settings', icon: SettingsIcon },
   ];
 
   return (
@@ -34,7 +33,7 @@ export default function Sidebar() {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="lg:hidden fixed top-4 left-4 z-50 p-2.5 rounded-xl bg-white border border-slate-200 text-slate-800 shadow-md hover:bg-slate-50 transition-colors"
-        aria-label="Toggle menu"
+        aria-label="Basculer le menu"
       >
         {isOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
       </button>
@@ -47,7 +46,7 @@ export default function Sidebar() {
         />
       )}
 
-      {/* Sidebar principale (Conforme au design des maquettes) */}
+      {/* Sidebar principale (Traduite en français) */}
       <aside
         className={`fixed lg:static top-0 left-0 h-full w-64 bg-kasa-sidebar z-40 flex flex-col justify-between p-6 transition-transform duration-300 ease-in-out border-r border-slate-200/50 ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
@@ -64,7 +63,7 @@ export default function Sidebar() {
                 Kasa
               </h1>
               <p className="text-[11px] font-medium text-slate-500 mt-1">
-                Multilingual Voice AI
+                IA Vocale Multilingue
               </p>
             </div>
           </div>
@@ -100,7 +99,7 @@ export default function Sidebar() {
 
         {/* Section Bas de Sidebar */}
         <div className="space-y-6">
-          {/* Navigation Secondaire (Help, Settings) */}
+          {/* Navigation Secondaire (Aide, Paramètres) */}
           <nav className="space-y-1">
             {secondaryNavItems.map((item) => {
               const Icon = item.icon;
@@ -124,13 +123,13 @@ export default function Sidebar() {
             })}
           </nav>
 
-          {/* Bouton Noir "Start Conversation" */}
+          {/* Bouton Noir "Démarrer une conversation" */}
           <NavLink
             to="/transcription"
             onClick={() => setIsOpen(false)}
             className="w-full py-3 px-4 rounded-full bg-slate-950 hover:bg-slate-800 text-white font-medium text-xs tracking-wide shadow-sm flex items-center justify-center gap-2 transition-all active:scale-95 text-center"
           >
-            <span>Start Conversation</span>
+            <span>Démarrer une conversation</span>
           </NavLink>
 
           {/* Profil utilisateur (Amara Koné) */}
@@ -148,7 +147,7 @@ export default function Sidebar() {
             </div>
             <div className="text-left leading-tight">
               <p className="text-xs font-semibold text-slate-900">Amara Koné</p>
-              <p className="text-[10px] text-slate-500">Lead Researcher</p>
+              <p className="text-[10px] text-slate-500">Chercheur Principal</p>
             </div>
           </div>
         </div>

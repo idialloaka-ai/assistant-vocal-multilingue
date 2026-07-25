@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mic, Activity, Volume2, CheckCircle2, ShieldCheck, Sparkles } from 'lucide-react';
+import { Mic, Activity, Volume2, CheckCircle2, Sparkles } from 'lucide-react';
 
 export default function Transcription() {
   return (
@@ -8,10 +8,10 @@ export default function Transcription() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="text-3xl font-extrabold text-slate-950 tracking-tight">
-            Active Transcription
+            Transcription Active
           </h1>
           <p className="text-sm font-medium text-slate-500 mt-1">
-            Monitoring live multilingual audio feed...
+            Surveillance du flux audio multilingue en direct...
           </p>
         </div>
 
@@ -19,12 +19,12 @@ export default function Transcription() {
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white border border-slate-200/80 shadow-xs text-xs font-semibold text-slate-700">
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
             <span className="w-2 h-2 rounded-full bg-emerald-500 -ml-4" />
-            <span>System Online</span>
+            <span>Système en Ligne</span>
           </div>
 
           <img
             src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=120&q=80"
-            alt="User avatar"
+            alt="Avatar utilisateur"
             className="w-9 h-9 rounded-full object-cover border border-slate-200 shadow-xs"
           />
         </div>
@@ -32,23 +32,23 @@ export default function Transcription() {
 
       {/* Grille principale : Flux en direct (Gauche) + Diagnostics (Droite) */}
       <div className="grid grid-cols-12 gap-6">
-        {/* Carte Centrale : LIVE_FEED_01 */}
+        {/* Carte Centrale : FLUX_EN_DIRECT_01 */}
         <div className="col-span-12 lg:col-span-8 bg-white rounded-3xl p-7 sm:p-9 border border-slate-200/60 shadow-soft-card flex flex-col justify-between space-y-8 relative">
           <div className="space-y-6">
             {/* Header du Live Feed */}
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 font-bold text-xs uppercase tracking-wider text-slate-800">
                 <Volume2 className="w-4 h-4 text-slate-700" />
-                <span>LIVE_FEED_01</span>
+                <span>FLUX_EN_DIRECT_01</span>
               </div>
               <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 font-semibold text-xs border border-emerald-100/60">
-                Auto-Detecting
+                Détection Automatique
               </span>
             </div>
 
             {/* Horodatage & Bruit ambiant */}
             <p className="text-sm font-medium text-slate-400">
-              (00:12) [Ambient noise detected]
+              (00:12) [Bruit ambiant détecté]
             </p>
 
             {/* Texte de transcription principale */}
@@ -59,13 +59,13 @@ export default function Transcription() {
             {/* Indicateur de transcription en cours */}
             <div className="flex items-center gap-2 text-slate-800 text-sm font-semibold italic">
               <span className="w-1 h-5 bg-slate-950 rounded-full" />
-              <span>Transcription in progress...</span>
+              <span>Transcription en cours...</span>
             </div>
 
-            {/* Bloc de Traduction (Anglais) */}
+            {/* Bloc de Traduction (Français) */}
             <div className="p-5 rounded-2xl bg-[#F0FDF4] border border-emerald-200/50 text-emerald-950 text-sm leading-relaxed italic font-normal">
-              <span className="font-semibold not-italic text-emerald-900">Translation (EN): </span>
-              "Welcome, good day. I hope everything is going well. We are happy to inform you that our new system is already operational."
+              <span className="font-semibold not-italic text-emerald-900">Traduction (FR) : </span>
+              "Bienvenue, bonjour. J'espère que tout se passe bien. Nous sommes ravis de vous informer que notre nouveau système est déjà opérationnel."
             </div>
           </div>
 
@@ -86,7 +86,7 @@ export default function Transcription() {
           {/* Carte 1 : DETECTED LANGUAGE */}
           <div className="bg-[#F4F3EF] rounded-3xl p-6 space-y-4 border border-slate-200/40">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              DETECTED LANGUAGE
+              LANGUE DÉTECTÉE
             </span>
             <div className="flex items-center justify-between pt-1">
               <div className="flex items-center gap-3">
@@ -98,7 +98,7 @@ export default function Transcription() {
                     Hausa
                   </h3>
                   <p className="text-xs text-slate-500 font-medium mt-1">
-                    West Chadic Origin
+                    Origine Tchadique Occidentale
                   </p>
                 </div>
               </div>
@@ -108,7 +108,7 @@ export default function Transcription() {
                   98%
                 </span>
                 <p className="text-[11px] font-bold text-emerald-600 tracking-wide mt-1">
-                  Confidence
+                  Confiance
                 </p>
               </div>
             </div>
@@ -117,11 +117,11 @@ export default function Transcription() {
           {/* Carte 2 : WORD ERROR RATE (WER) */}
           <div className="bg-[#F4F3EF] rounded-3xl p-6 space-y-3 border border-slate-200/40">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              WORD ERROR RATE (WER)
+              TAUX D'ERREUR MOT (WER)
             </span>
             <div className="flex items-center justify-between pt-1">
               <span className="px-3 py-1 rounded-full bg-purple-100 text-purple-900 font-bold text-[10px] uppercase tracking-wider">
-                EXCELLENT STABILITY
+                STABILITÉ EXCELLENTE
               </span>
               <span className="text-xs font-bold text-slate-800">3.2%</span>
             </div>
@@ -131,21 +131,21 @@ export default function Transcription() {
               <span className="w-3 h-3 bg-slate-950 border-2 border-white rounded-full absolute -top-0.75 left-[14%] shadow-xs" />
             </div>
             <p className="text-xs text-slate-500 italic pt-1">
-              Kasa AI is currently performing 12% better than the regional baseline.
+              Kasa AI affiche actuellement des performances 12% supérieures à la baseline régionale.
             </p>
           </div>
 
           {/* Carte 3 : AUDIO DIAGNOSTICS + Bouton Micro Flottant */}
           <div className="bg-white rounded-3xl p-6 border border-slate-200/60 shadow-soft-card space-y-5 relative">
             <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-              AUDIO DIAGNOSTICS
+              DIAGNOSTICS AUDIO
             </span>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <span className="text-xs font-medium text-slate-500 flex items-center gap-2">
                   <Activity className="w-3.5 h-3.5 text-slate-400" />
-                  Signal-to-Noise
+                  Rapport Signal/Bruit
                 </span>
                 <span className="text-sm font-bold text-slate-900">24 dB</span>
               </div>
@@ -153,7 +153,7 @@ export default function Transcription() {
               <div className="flex items-center justify-between pb-2 border-b border-slate-100">
                 <span className="text-xs font-medium text-slate-500 flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-slate-400" />
-                  Latency
+                  Latence
                 </span>
                 <span className="text-sm font-bold text-slate-900">140ms</span>
               </div>
@@ -161,7 +161,7 @@ export default function Transcription() {
               <div className="flex items-center justify-between">
                 <span className="text-xs font-medium text-slate-500 flex items-center gap-2">
                   <Volume2 className="w-3.5 h-3.5 text-slate-400" />
-                  Sample Rate
+                  Fréquence d'Échantillonnage
                 </span>
                 <span className="text-sm font-bold text-slate-900">48 kHz</span>
               </div>
@@ -171,11 +171,11 @@ export default function Transcription() {
             <div className="p-3.5 rounded-2xl bg-emerald-50 border border-emerald-100 flex items-start gap-2.5 text-emerald-900 text-xs leading-relaxed">
               <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5" />
               <p>
-                Environmental noise is low. Background separation is active and performing optimally.
+                Le bruit ambiant est faible. La séparation du fond sonore est active et fonctionne de manière optimale.
               </p>
             </div>
 
-            {/* Bouton Microphone Noir Flottant (Conforme à la maquette 1) */}
+            {/* Bouton Microphone Noir Flottant */}
             <div className="absolute -bottom-4 -right-2 z-10">
               <button
                 type="button"
