@@ -29,6 +29,8 @@ export function useAudioRecorder() {
         throw new Error("L'enregistrement audio n'est pas pris en charge par votre navigateur.");
       }
 
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
       // Déterminer le format MIME audio pris en charge
       let mimeType = 'audio/webm';
       if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
