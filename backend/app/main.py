@@ -23,13 +23,15 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 try:
-    from app.api.routes import asr, audio, health, langid, retrieval
-    from app.core.config import settings
-    from app.core.logging import logger
-except ImportError:
     from backend.app.api.routes import asr, audio, health, langid, retrieval
+    from backend.app.api.v1.router import api_v1_router
     from backend.app.core.config import settings
     from backend.app.core.logging import logger
+except ImportError:
+    from app.api.routes import asr, audio, health, langid, retrieval
+    from app.api.v1.router import api_v1_router
+    from app.core.config import settings
+    from app.core.logging import logger
 
 
 @asynccontextmanager
@@ -59,7 +61,7 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
-# Configuration du middleware CORS
+# Configuration du middleware CORS (Autorisation explicite React http://localhost:5173)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=settings.CORS_ORIGINS,
@@ -68,17 +70,23 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Enregistrement des routeurs d'endpoints API
+# Enregistrement des routeurs d'endpoints API (Legacy & v1)
 app.include_router(health.router)
 app.include_router(audio.router)
 app.include_router(langid.router)
 app.include_router(asr.router)
 app.include_router(retrieval.router)
 
+# Enregistrement du routeur v1 sous le préfixe /api/v1
+app.include_router(api_v1_router)
+
 
 if __name__ == "__main__":
     import uvicorn
 
     uvicorn.run(
-        "app.main:app", host=settings.HOST, port=settings.PORT, reload=settings.DEBUG
+        "backend.app.main:app",
+        host=settings.HOST,
+        port=settings.PORT,
+        reload=settings.DEBUG,
     )

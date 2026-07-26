@@ -1,0 +1,91 @@
+/**
+ * Client Service API Kasa pour l'interconnexion Frontend React <-> Backend FastAPI.
+ */
+
+const API_BASE_URL = 'http://localhost:8000';
+
+export const apiService = {
+  /**
+   * Vérifie le statut de santé du serveur backend API (/health).
+   */
+  async checkHealth() {
+    try {
+      const response = await fetch(`${API_BASE_URL}/health`);
+      if (!response.ok) {
+        throw new Error(`HTTP error! status: ${response.status}`);
+      }
+      return await response.json();
+    } catch (error) {
+      console.warn('API Backend non joignable :', error);
+      return { status: 'offline' };
+    }
+  },
+
+  /**
+   * Envoie un fichier audio pour l'identification automatique de langue (/langid/predict).
+   */
+  async predictLanguage(audioBlob) {
+    const formData = new FormData();
+    formData.append('file', audioBlob, 'sample.wav');
+
+    const response = await fetch(`${API_BASE_URL}/langid/predict`, {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erreur d'identification de langue (${response.status})`);
+    }
+
+    return await response.json();
+  },
+
+  /**
+   * Transcrit un enregistrement audio via l'API v1 (/api/v1/audio/transcribe).
+   */
+  async transcribeAudio(audioBlob) {
+    const formData = new FormData();
+    formData.append('file', audioBlob, 'recording.wav');
+
+    const response = await fetch(`${API_BASE_URL}/api/v1/audio/transcribe`, {
+      method: 'POST',
+      body: formData,
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erreur de transcription (${response.status})`);
+    }
+
+    return await response.json();
+  },
+
+  /**
+   * Effectue une recherche vectorielle multilingue RAG / FAISS (/api/v1/search).
+   */
+  async searchMultilingual(query, topK = 5) {
+    const response = await fetch(`${API_BASE_URL}/api/v1/search`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({ query, top_k: topK }),
+    });
+
+    if (!response.ok) {
+      throw new Error(`Erreur de recherche RAG (${response.status})`);
+    }
+
+    return await response.json();
+  },
+
+  /**
+   * Récupère les statistiques et métriques d'évaluation IA (/api/v1/analytics).
+   */
+  async getAnalytics() {
+    const response = await fetch(`${API_BASE_URL}/api/v1/analytics`);
+    if (!response.ok) {
+      throw new Error(`Erreur de récupération des métriques (${response.status})`);
+    }
+    return await response.json();
+  },
+};

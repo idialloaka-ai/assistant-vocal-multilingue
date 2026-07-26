@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 import {
   Mic,
@@ -9,11 +9,34 @@ import {
   Settings as SettingsIcon,
   Menu,
   X,
-  SlidersHorizontal
+  SlidersHorizontal,
+  Activity
 } from 'lucide-react';
+import { apiService } from '../services/api';
 
 export default function Sidebar() {
   const [isOpen, setIsOpen] = useState(false);
+  const [apiStatus, setApiStatus] = useState('checking');
+
+  useEffect(() => {
+    let isMounted = true;
+    async function verifyHealth() {
+      const data = await apiService.checkHealth();
+      if (isMounted) {
+        if (data && data.status === 'healthy') {
+          setApiStatus('online');
+        } else {
+          setApiStatus('offline');
+        }
+      }
+    }
+    verifyHealth();
+    const interval = setInterval(verifyHealth, 15000);
+    return () => {
+      isMounted = false;
+      clearInterval(interval);
+    };
+  }, []);
 
   const mainNavItems = [
     { name: 'Assistant', path: '/', icon: Mic },
@@ -46,13 +69,13 @@ export default function Sidebar() {
         />
       )}
 
-      {/* Sidebar principale (Traduite en français) */}
+      {/* Sidebar principale */}
       <aside
         className={`fixed lg:static top-0 left-0 h-full w-64 bg-kasa-sidebar z-40 flex flex-col justify-between p-6 transition-transform duration-300 ease-in-out border-r border-slate-200/50 ${
           isOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
         }`}
       >
-        <div className="space-y-8">
+        <div className="space-y-6">
           {/* Logo Kasa Header */}
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-slate-950 flex items-center justify-center text-white shadow-sm">
@@ -98,7 +121,23 @@ export default function Sidebar() {
         </div>
 
         {/* Section Bas de Sidebar */}
-        <div className="space-y-6">
+        <div className="space-y-5">
+          {/* Badge de Statut de Connexion API Backend */}
+          <div className="p-3.5 rounded-2xl bg-white/70 border border-slate-200/60 shadow-xs space-y-1">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500 flex items-center gap-1.5">
+                <Activity className="w-3.5 h-3.5 text-slate-400" />
+                Moteur Backend API
+              </span>
+              <span className={`w-2 h-2 rounded-full ${
+                apiStatus === 'online' ? 'bg-emerald-500 animate-pulse' : 'bg-rose-500'
+              }`} />
+            </div>
+            <p className="text-[11px] font-bold text-slate-900">
+              {apiStatus === 'online' ? 'API Connectée (FastAPI)' : 'API Hors Ligne (Déconnecté)'}
+            </p>
+          </div>
+
           {/* Navigation Secondaire (Aide, Paramètres) */}
           <nav className="space-y-1">
             {secondaryNavItems.map((item) => {
@@ -109,7 +148,7 @@ export default function Sidebar() {
                   to={item.path}
                   onClick={() => setIsOpen(false)}
                   className={({ isActive }) =>
-                    `flex items-center gap-3.5 px-4 py-2.5 rounded-2xl text-sm font-medium transition-all duration-200 ${
+                    `flex items-center gap-3.5 px-4 py-2 rounded-2xl text-xs font-medium transition-all duration-200 ${
                       isActive
                         ? 'bg-kasa-purple text-slate-950 font-semibold'
                         : 'text-slate-600 hover:bg-white/60 hover:text-slate-900'

@@ -16,6 +16,7 @@ Le projet est stabilisé et structuré selon une architecture modulaire hybride 
 | :--- | :--- | :--- |
 | **Sprint 0** | Stabilisation Complète du Projet (Backend, Venv, Formatters, Imports, Tests) | ✅ Terminé |
 | **Sprint 1** | Interface React & Stabilisation Frontend (Vite, TailwindCSS, Maquettes UI) | ✅ Terminé |
+| **Sprint 2** | Backend REST API v1, CORS Middleware & Interconnexion React | ✅ Terminé |
 | **Mission 1** | Initialisation & Architecture du projet | ✅ Terminé |
 | **Mission 2** | Exploration & Préparation du Dataset Google FLEURS | ✅ Terminé |
 | **Mission 3** | Socle Backend FastAPI (Core, Logging, Routes, Stubs 501, Tests) | ✅ Terminé |
@@ -31,39 +32,35 @@ Le projet est stabilisé et structuré selon une architecture modulaire hybride 
 ### Backend (`backend/`)
 - **Environnement** : Python 3.14.4 + Virtualenv `.venv` + Pip 26.1.2
 - **API Framework** : FastAPI 0.139.2 + Uvicorn 0.51.0 + Pydantic v2
-- **Routes actives & vérifiées** :
-  - `GET /` : Racine API avec informations de statut (HTTP 200).
+- **CORS Middleware** : Autorisation explicite de `http://localhost:5173`, `http://127.0.0.1:5173`, `http://localhost:3000` (`allow_methods=["*"]`, `allow_headers=["*"]`).
+- **Endpoints REST API v1 & Legacy** :
   - `GET /health` : Diagnostic de santé (HTTP 200).
-  - `POST /langid/predict` : **✅ FONCTIONNEL** (Acceptation de fichiers audio, extraction MFCC/Spectrale et prédiction des langues Yoruba, Wolof, Fula).
-  - `POST /audio/upload` : (Stub 501)
-  - `POST /asr/transcribe` : (Stub 501 - Mission 5)
-  - `POST /retrieval/search` : (Stub 501 - Mission 6)
-- **Qualité & Formatage** : Validé par Ruff & Black.
+  - `POST /langid/predict` : **✅ FONCTIONNEL** (Identification automatique de langue sur fichiers audio).
+  - `POST /api/v1/audio/transcribe` : Endpoint v1 de transcription (Response typée Pydantic `TranscriptionResponse`).
+  - `POST /api/v1/search` : Endpoint v1 de recherche vectorielle (Response typée Pydantic `SearchResponse`).
+  - `GET /api/v1/analytics` : Endpoint v1 de statistiques (Response typée Pydantic `AnalyticsResponse`).
+- **Tests Automatisés (`pytest`)** : **13/13 tests au vert (100% de réussite)**.
 
 ### Frontend (`frontend/`)
 - **Framework UI** : React 18 + Vite + TailwindCSS (ESM) + React Router + Lucide Icons
-- **Serveur de Dev** : Accessible sur [http://localhost:5173](http://localhost:5173)
-- **Build de Production** : Validé (`npm run build` : `dist/` généré en 26.51s sans erreur).
-- **Composants React** :
-  - `Sidebar.jsx` : Barre latérale traduite en français avec branding Kasa, navigation responsive et statut de l'API.
-  - `Home.jsx` : Page Assistant (Hero microphone, conversations récentes, suggestions, astuce pro).
-  - `Transcription.jsx` : Page Active Transcription avec capture microphone en direct (`MediaRecorder`), diagnostics audio et lecteur réécoute.
-  - `Search.jsx` : Page Recherche & RAG avec filtres multilingues et cartes de résultats.
-  - `Analytics.jsx` : Dashboard de statistiques (Macro-F1 0.92, Recall@k, benchmarks WER/CER, démographie).
-  - `History.jsx`, `Settings.jsx`, `About.jsx`.
+- **Service API** : `frontend/src/services/api.js` (Gestionnaire d'appels `fetch` vers FastAPI `http://localhost:8000`).
+- **Interconnexion** : Badge de santé API dans `Sidebar.jsx` interrogeant `GET /health` toutes les 15 secondes (`"API Connectée (FastAPI)"`).
+- **Build de Production** : Validé (`npm run build` : `dist/` généré en 7.54s sans erreur).
 
 ---
 
 ## 📑 Journal des Sprints
 
-### Sprint 1 Frontend React (Achevé) : Stabilisation & UI Kasa
+### Sprint 2 Backend REST API & CORS (Achevé)
 - **Résumé des travaux** :
-  1. Résolution de la compatibilité ESM (`export default`) dans PostCSS et TailwindCSS.
-  2. Implémentation du hook personnalisé `useAudioRecorder` pour la capture en direct du microphone.
-  3. Traduction intégrale en français des composants et vues applicatives.
-  4. Validation de la compilation de production (`npm run build`) en 26.51s avec 0 erreur.
+  1. Configuration du middleware `CORSMiddleware` autorisant le serveur dev React.
+  2. Création des schémas Pydantic (`HealthResponse`, `TranscriptionResponse`, `SearchResponse`, `AnalyticsResponse`).
+  3. Organisation des routes REST API v1 sous `/api/v1/`.
+  4. Création du service d'interconnexion client `api.js` côté React et intégration du badge en direct dans `Sidebar.jsx`.
+  5. Ajout des tests unitaires `test_v1_api.py` (13/13 tests validés au vert).
 - **Commits réalisés** :
-  - `feat(frontend): translate all UI text and components to French while preserving 100% of mockup designs`
-  - `feat(frontend): add MediaRecorder live voice capture hook and real-time API integration in Transcription page`
-  - `docs(project): update PROJECT_STATE.md for Sprint 1 Frontend completion`
+  - `feat(backend): configure CORS middleware and create Pydantic schemas for v1 API`
+  - `feat(backend): organize REST API v1 endpoints for transcribe, search, and analytics`
+  - `feat(frontend): add apiService client and interconnect health status badge in Sidebar`
+  - `docs(project): update PROJECT_STATE.md for Sprint 2 completion`
 - **Prochaine étape** : Mission 5 - Intégration ASR Whisper.
