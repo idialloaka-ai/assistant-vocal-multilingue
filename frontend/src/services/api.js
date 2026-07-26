@@ -24,9 +24,10 @@ export const apiService = {
   /**
    * Envoie un fichier audio pour l'identification automatique de langue (/langid/predict).
    */
-  async predictLanguage(audioBlob) {
+  async predictLanguage(fileOrBlob) {
     const formData = new FormData();
-    formData.append('file', audioBlob, 'sample.wav');
+    const filename = fileOrBlob.name || 'recorded_voice.wav';
+    formData.append('file', fileOrBlob, filename);
 
     const response = await fetch(`${API_BASE_URL}/langid/predict`, {
       method: 'POST',
@@ -34,18 +35,20 @@ export const apiService = {
     });
 
     if (!response.ok) {
-      throw new Error(`Erreur d'identification de langue (${response.status})`);
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.detail || `Erreur d'identification de langue (${response.status})`);
     }
 
     return await response.json();
   },
 
   /**
-   * Transcrit un enregistrement audio via l'API v1 (/api/v1/audio/transcribe).
+   * Transcrit un enregistrement audio via l'API v1 multipart (/api/v1/audio/transcribe).
    */
-  async transcribeAudio(audioBlob) {
+  async transcribeAudio(fileOrBlob) {
     const formData = new FormData();
-    formData.append('file', audioBlob, 'recording.wav');
+    const filename = fileOrBlob.name || 'recorded_voice.wav';
+    formData.append('file', fileOrBlob, filename);
 
     const response = await fetch(`${API_BASE_URL}/api/v1/audio/transcribe`, {
       method: 'POST',
@@ -53,7 +56,8 @@ export const apiService = {
     });
 
     if (!response.ok) {
-      throw new Error(`Erreur de transcription (${response.status})`);
+      const errorData = await response.json().catch(() => ({}));
+      throw new Error(errorData.detail || `Erreur de transcription (${response.status})`);
     }
 
     return await response.json();
