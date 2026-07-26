@@ -2,6 +2,7 @@
 Suite de tests unitaires et d'intégration pour les endpoints API v1 Kasa.
 """
 
+import pytest
 from fastapi.testclient import TestClient
 
 try:
@@ -24,7 +25,7 @@ def test_v1_audio_transcribe_valid_wav():
     assert data["filename"] == "sample_record.wav"
     assert data["content_type"] == "audio/wav"
     assert data["size_bytes"] > 0
-    assert "Fichier audio reçu" in data["message"]
+    assert "Transcription" in data["message"]
     assert "text" in data
     assert data["language_code"] in ["yo", "wo", "ff", "ha"]
 
@@ -57,7 +58,6 @@ def test_v1_audio_transcribe_oversized_file():
     """
     Test de rejet de fichier dépassant la limite maximale autorisée (25 Mo).
     """
-    # 26 Mo de données factices
     oversized_data = b"0" * (26 * 1024 * 1024)
     files = {"file": ("huge_audio.wav", oversized_data, "audio/wav")}
     response = client.post("/api/v1/audio/transcribe", files=files)

@@ -12,6 +12,7 @@ python-multipart>=0.0.9
 # ===============================================
 torch>=2.2.0
 torchaudio>=2.2.0
+openai-whisper>=20231117
 transformers>=4.38.0
 datasets>=2.18.0
 librosa>=0.10.1
