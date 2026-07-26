@@ -2,6 +2,7 @@
 Schémas Pydantic pour la recherche vectorielle multilingue RAG et FAISS.
 """
 
+from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -13,12 +14,15 @@ class SearchQuery(BaseModel):
     query: str = Field(
         ..., description="Texte ou question de recherche (ex: 'Prix du marché à Lagos')"
     )
-    languages: list[str] | None = Field(
+    languages: Optional[List[str]] = Field(
         None,
         description="Liste optionnelle de filtres de langues ('yo', 'wo', 'ff', 'ha')",
     )
     top_k: int = Field(
         5, ge=1, le=20, description="Nombre d'éléments les plus pertinents à retourner"
+    )
+    min_score: float = Field(
+        0.0, ge=0.0, le=1.0, description="Seuil minimal de similarité cosinus (0.0 à 1.0)"
     )
 
 
@@ -47,6 +51,9 @@ class SearchResultItem(BaseModel):
         ...,
         description="Source de l'enregistrement (ex: 'Lagos News', 'Flux Régional')",
     )
+    audio_url: Optional[str] = Field(
+        None, description="URL du fichier audio correspondant"
+    )
 
 
 class SearchResponse(BaseModel):
@@ -59,6 +66,9 @@ class SearchResponse(BaseModel):
     total_matches: int = Field(
         ..., description="Nombre total de correspondances trouvées"
     )
-    items: list[SearchResultItem] = Field(
+    latency_ms: float = Field(
+        0.0, description="Latence de recherche vectorielle en millisecondes"
+    )
+    items: List[SearchResultItem] = Field(
         ..., description="Liste des résultats les plus pertinents"
     )
