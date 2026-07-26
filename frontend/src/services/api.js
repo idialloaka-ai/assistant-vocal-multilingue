@@ -22,14 +22,14 @@ export const apiService = {
   },
 
   /**
-   * Envoie un fichier audio pour l'identification automatique de langue (/langid/predict).
+   * Envoie un fichier audio pour l'identification automatique de langue (/api/v1/langid/predict).
    */
   async predictLanguage(fileOrBlob) {
     const formData = new FormData();
     const filename = fileOrBlob.name || 'recorded_voice.wav';
     formData.append('file', fileOrBlob, filename);
 
-    const response = await fetch(`${API_BASE_URL}/langid/predict`, {
+    const response = await fetch(`${API_BASE_URL}/api/v1/langid/predict`, {
       method: 'POST',
       body: formData,
     });
@@ -66,13 +66,18 @@ export const apiService = {
   /**
    * Effectue une recherche vectorielle multilingue RAG / FAISS (/api/v1/search).
    */
-  async searchMultilingual(query, topK = 5) {
+  async searchMultilingual(query, topK = 5, languages = null) {
+    const payload = { query, top_k: topK };
+    if (languages && Array.isArray(languages) && languages.length > 0) {
+      payload.languages = languages;
+    }
+
     const response = await fetch(`${API_BASE_URL}/api/v1/search`, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({ query, top_k: topK }),
+      body: JSON.stringify(payload),
     });
 
     if (!response.ok) {
