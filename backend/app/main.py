@@ -19,6 +19,23 @@ for _path in [_root_dir, _backend_dir]:
     if _path not in sys.path:
         sys.path.insert(0, _path)
 
+# Injection dynamique de FFmpeg (via imageio_ffmpeg) dans le PATH système
+try:
+    import shutil
+    import imageio_ffmpeg
+
+    ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    ffmpeg_dir = os.path.dirname(ffmpeg_exe)
+    ffmpeg_alias = os.path.join(
+        ffmpeg_dir, "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    )
+    if not os.path.exists(ffmpeg_alias):
+        shutil.copy(ffmpeg_exe, ffmpeg_alias)
+    if ffmpeg_dir not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = ffmpeg_dir + os.path.pathsep + os.environ.get("PATH", "")
+except Exception:
+    pass
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 

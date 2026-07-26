@@ -33,23 +33,40 @@ class AudioProcessor:
             Tuple contenant le signal audio NumPy (1D float32) et la fréquence d'échantillonnage.
         """
         try:
-            import librosa
+            import io
+            import os
             import soundfile as sf
+            import librosa
 
-            # Décodage du buffer binaire via soundfile
-            audio_io = io.BytesIO(audio_bytes)
-            y, sr = sf.read(audio_io, dtype="float32")
+            # 1. Essai de décodage direct via soundfile (WAV, FLAC, OGG)
+            try:
+                audio_io = io.BytesIO(audio_bytes)
+                y, sr = sf.read(audio_io, dtype="float32")
+                if y.ndim > 1:
+                    y = np.mean(y, axis=1)
+                if sr != target_sr:
+                    y = librosa.resample(y, orig_sr=sr, target_sr=target_sr)
+                    sr = target_sr
+                return y, sr
+            except Exception:
+                pass
 
-            # Conversion stéréo vers mono si nécessaire
-            if y.ndim > 1:
-                y = np.mean(y, axis=1)
+            # 2. Essai de décodage via fichier temporaire et librosa/ffmpeg (WebM, MP3, M4A)
+            import tempfile
 
-            # Rééchantillonnage si la fréquence diffère du target_sr
-            if sr != target_sr:
-                y = librosa.resample(y, orig_sr=sr, target_sr=target_sr)
-                sr = target_sr
+            with tempfile.NamedTemporaryFile(suffix=".webm", delete=False) as tmp:
+                tmp.write(audio_bytes)
+                tmp_path = tmp.name
 
-            return y, sr
+            try:
+                y, sr = librosa.load(tmp_path, sr=target_sr)
+                return y, sr
+            finally:
+                if os.path.exists(tmp_path):
+                    try:
+                        os.remove(tmp_path)
+                    except OSError:
+                        pass
 
         except Exception:
             # Repli de secours pour les buffers audio d'essais unitaires

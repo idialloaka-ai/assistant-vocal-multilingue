@@ -25,8 +25,19 @@ export const apiService = {
    * Envoie un fichier audio pour l'identification automatique de langue (/api/v1/langid/predict).
    */
   async predictLanguage(fileOrBlob) {
-    const formData = new FormData();
-    const filename = fileOrBlob.name || 'recorded_voice.wav';
+    let filename = fileOrBlob.name;
+    if (!filename) {
+      const type = fileOrBlob.type || '';
+      if (type.includes('webm')) {
+        filename = 'recorded_voice.webm';
+      } else if (type.includes('mp4') || type.includes('m4a')) {
+        filename = 'recorded_voice.m4a';
+      } else if (type.includes('ogg')) {
+        filename = 'recorded_voice.ogg';
+      } else {
+        filename = 'recorded_voice.wav';
+      }
+    }
     formData.append('file', fileOrBlob, filename);
 
     const response = await fetch(`${API_BASE_URL}/api/v1/langid/predict`, {
@@ -46,8 +57,19 @@ export const apiService = {
    * Transcrit un enregistrement audio via l'API v1 multipart (/api/v1/audio/transcribe).
    */
   async transcribeAudio(fileOrBlob) {
-    const formData = new FormData();
-    const filename = fileOrBlob.name || 'recorded_voice.wav';
+    let filename = fileOrBlob.name;
+    if (!filename) {
+      const type = fileOrBlob.type || '';
+      if (type.includes('webm')) {
+        filename = 'recorded_voice.webm';
+      } else if (type.includes('mp4') || type.includes('m4a')) {
+        filename = 'recorded_voice.m4a';
+      } else if (type.includes('ogg')) {
+        filename = 'recorded_voice.ogg';
+      } else {
+        filename = 'recorded_voice.wav';
+      }
+    }
     formData.append('file', fileOrBlob, filename);
 
     const response = await fetch(`${API_BASE_URL}/api/v1/audio/transcribe`, {

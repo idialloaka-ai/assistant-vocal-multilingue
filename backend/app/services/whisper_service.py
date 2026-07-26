@@ -14,6 +14,23 @@ try:
 except ImportError:
     from app.core.logging import logger
 
+# Injection dynamique de FFmpeg (via imageio_ffmpeg) dans le PATH système
+try:
+    import shutil
+    import imageio_ffmpeg
+
+    _ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()
+    _ffmpeg_dir = os.path.dirname(_ffmpeg_exe)
+    _ffmpeg_alias = os.path.join(
+        _ffmpeg_dir, "ffmpeg.exe" if os.name == "nt" else "ffmpeg"
+    )
+    if not os.path.exists(_ffmpeg_alias):
+        shutil.copy(_ffmpeg_exe, _ffmpeg_alias)
+    if _ffmpeg_dir not in os.environ.get("PATH", ""):
+        os.environ["PATH"] = _ffmpeg_dir + os.path.pathsep + os.environ.get("PATH", "")
+except Exception:
+    pass
+
 try:
     import torch
     import whisper

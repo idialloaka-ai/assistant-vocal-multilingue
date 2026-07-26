@@ -46,6 +46,7 @@ yarn-error.log*
 .env.production.local
 frontend/dist/
 frontend/build/
+*.timestamp-*.mjs
 
 # ===============================================
 # IA, MODÈLES ET DATASETS LOURDS
