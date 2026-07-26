@@ -57,7 +57,10 @@ class FAISSService:
             try:
                 logger.info("Chargement du modèle SentenceTransformers : %s", self.model_name)
                 self.model = SentenceTransformer(self.model_name)
-                self.embedding_dim = self.model.get_sentence_embedding_dimension()
+                if hasattr(self.model, "get_embedding_dimension"):
+                    self.embedding_dim = self.model.get_embedding_dimension()
+                elif hasattr(self.model, "get_sentence_embedding_dimension"):
+                    self.embedding_dim = self.model.get_sentence_embedding_dimension()
             except Exception as exc:
                 logger.warning("Impossible de charger SentenceTransformers (%s). Mode fallback activé.", exc)
                 self.model = None
