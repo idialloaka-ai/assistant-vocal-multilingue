@@ -25,6 +25,7 @@ export const apiService = {
    * Envoie un fichier audio pour l'identification automatique de langue (/api/v1/langid/predict).
    */
   async predictLanguage(fileOrBlob) {
+    const formData = new FormData();
     let filename = fileOrBlob.name;
     if (!filename) {
       const type = fileOrBlob.type || '';
@@ -57,6 +58,7 @@ export const apiService = {
    * Transcrit un enregistrement audio via l'API v1 multipart (/api/v1/audio/transcribe).
    */
   async transcribeAudio(fileOrBlob) {
+    const formData = new FormData();
     let filename = fileOrBlob.name;
     if (!filename) {
       const type = fileOrBlob.type || '';
