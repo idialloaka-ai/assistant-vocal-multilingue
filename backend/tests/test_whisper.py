@@ -21,17 +21,16 @@ client = TestClient(app)
 @pytest.fixture
 def sample_wav_file(tmp_path: Path) -> str:
     """
-    Génère un court fichier audio .wav factice valide (1 seconde de silence/onde sinusoïdale à 44.1kHz).
+    Génère un court fichier audio .wav factice valide (1 seconde de silence à 44.1kHz).
     """
     file_path = tmp_path / "test_whisper_sample.wav"
     sample_rate = 44100
-    num_samples = sample_rate * 1  # 1 seconde
+    num_samples = sample_rate * 1
 
     with wave.open(str(file_path), "wb") as wav_file:
-        wav_file.setnchannels(1)  # Mono
-        wav_file.setsampwidth(2)  # 16-bit
+        wav_file.setnchannels(1)
+        wav_file.setsampwidth(2)
         wav_file.setframerate(sample_rate)
-        # Générer des échantillons muets (0)
         frames = b"\x00\x00" * num_samples
         wav_file.writeframes(frames)
 
@@ -75,4 +74,4 @@ def test_api_v1_transcribe_whisper_integration(sample_wav_file: str):
     assert data["filename"] == "whisper_test.wav"
     assert "text" in data
     assert "language" in data
-    assert "engine" in data["message"] or "Transcription" in data["message"]
+    assert "LangID" in data["message"] or "ASR" in data["message"]

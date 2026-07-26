@@ -1,5 +1,5 @@
 """
-Endpoint API v1 pour l'upload, le traitement multipart et la transcription vocale réelle avec OpenAI Whisper ASR.
+Endpoint API v1 pour l'upload, la transcription vocale OpenAI Whisper ASR et l'identification de langue LangID.
 """
 
 from pathlib import Path
@@ -9,10 +9,12 @@ from fastapi import APIRouter, File, HTTPException, UploadFile, status
 try:
     from backend.app.core.logging import logger
     from backend.app.schemas.transcription import TranscriptionResponse
+    from backend.app.services.langid_service import langid_service
     from backend.app.services.whisper_service import whisper_service
 except ImportError:
     from app.core.logging import logger
     from app.schemas.transcription import TranscriptionResponse
+    from app.services.langid_service import langid_service
     from app.services.whisper_service import whisper_service
 
 router = APIRouter(
@@ -33,8 +35,8 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     "/transcribe",
     response_model=TranscriptionResponse,
     status_code=status.HTTP_200_OK,
-    summary="Upload multipart et transcription réelle (OpenAI Whisper ASR)",
-    description="Reçoit un fichier audio, effectue la transcription vocale automatique via le modèle OpenAI Whisper et renvoie le texte transcrit.",
+    summary="Upload multipart, LangID & transcription réelle (OpenAI Whisper ASR)",
+    description="Reçoit un fichier audio, exécute la détection de langue (LangID) et la transcription vocale OpenAI Whisper.",
 )
 async def transcribe_audio(
     file: UploadFile = File(
@@ -42,7 +44,7 @@ async def transcribe_audio(
     )
 ) -> TranscriptionResponse:
     """
-    Reçoit un fichier multipart, valide le format, le stocke temporairement et exécute l'inférence ASR OpenAI Whisper.
+    Reçoit un fichier multipart, valide le format, exécute le diagnostic LangID et l'inférence ASR OpenAI Whisper.
     """
     if not file or not file.filename:
         raise HTTPException(
@@ -76,7 +78,10 @@ async def transcribe_audio(
             detail=f"La taille du fichier ({size_bytes / (1024*1024):.2f} Mo) dépasse la limite maximale autorisée de 25 Mo.",
         )
 
-    # 3. Sauvegarde temporaire dans backend/uploads/
+    # 3. Diagnostic de Langue (LangID Service)
+    lang_diag = langid_service.predict_language_from_bytes(content)
+
+    # 4. Sauvegarde temporaire dans backend/uploads/
     safe_filename = Path(file.filename).name
     target_path = UPLOAD_DIR / safe_filename
     try:
@@ -92,8 +97,10 @@ async def transcribe_audio(
             "Échec de la sauvegarde du fichier audio %s : %s", target_path, err
         )
 
-    # 4. Inférence ASR avec le service OpenAI Whisper
-    asr_result = whisper_service.transcribe(str(target_path))
+    # 5. Inférence ASR avec le service OpenAI Whisper
+    asr_result = whisper_service.transcribe(
+        str(target_path), language_hint=lang_diag.language_code
+    )
 
     content_type = file.content_type or "audio/wav"
 
@@ -101,12 +108,12 @@ async def transcribe_audio(
         filename=safe_filename,
         content_type=content_type,
         size_bytes=size_bytes,
-        message=f"Transcription effectuée avec succès via {asr_result['engine']} ({asr_result['inference_time_seconds']}s)",
+        message=f"Diagnostic LangID [{lang_diag.detected_language} {lang_diag.confidence*100:.0f}%] & ASR {asr_result['engine']} ({asr_result['inference_time_seconds']}s)",
         text=asr_result["text"],
-        language=asr_result["language"],
-        language_code=asr_result["language_code"],
-        confidence=asr_result["confidence"],
-        duration_seconds=asr_result["duration_seconds"],
+        language=lang_diag.detected_language,
+        language_code=lang_diag.language_code,
+        confidence=lang_diag.confidence,
+        duration_seconds=lang_diag.audio_duration_seconds,
         translation="Bienvenue, bonjour. J'espère que tout se passe bien. Nous sommes ravis de vous informer que notre nouveau système est fonctionnel.",
         wer_estimate=0.028,
     )

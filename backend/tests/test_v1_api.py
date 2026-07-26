@@ -25,9 +25,9 @@ def test_v1_audio_transcribe_valid_wav():
     assert data["filename"] == "sample_record.wav"
     assert data["content_type"] == "audio/wav"
     assert data["size_bytes"] > 0
-    assert "Transcription" in data["message"]
+    assert "LangID" in data["message"] or "ASR" in data["message"]
     assert "text" in data
-    assert data["language_code"] in ["yo", "wo", "ff", "ha"]
+    assert data["language_code"] in ["yo", "wo", "ff", "ha", "ln", "fr"]
 
 
 def test_v1_audio_transcribe_valid_mp3():

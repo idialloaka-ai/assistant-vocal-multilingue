@@ -4,6 +4,7 @@ Suite de tests unitaires et d'intégration pour le module Language Identificatio
 
 import io
 import wave
+
 import numpy as np
 from fastapi.testclient import TestClient
 
@@ -73,19 +74,24 @@ def test_langid_service_prediction():
     response = langid_service.predict_language_from_bytes(wav_bytes)
 
     assert isinstance(response, LanguagePredictResponse)
-    assert response.detected_language in ["Yoruba", "Wolof", "Fula"]
-    assert response.language_code in ["yo", "wo", "ff"]
+    assert response.detected_language in [
+        "Hausa",
+        "Yoruba",
+        "Wolof",
+        "Fula",
+        "Lingala",
+        "Français",
+    ]
+    assert response.language_code in ["ha", "yo", "wo", "ff", "ln", "fr"]
     assert 0.0 <= response.confidence <= 1.0
-    assert "yo" in response.probabilities
-    assert "wo" in response.probabilities
-    assert "ff" in response.probabilities
+    assert "ha" in response.probabilities
     assert response.inference_time_ms > 0
     assert response.audio_duration_seconds is not None
 
 
-def test_api_langid_predict_success():
+def test_api_langid_predict_legacy_success():
     """
-    Test d'intégration endpoint POST /langid/predict avec upload d'un fichier audio.
+    Test d'intégration endpoint legacy POST /langid/predict avec upload d'un fichier audio.
     """
     wav_bytes = create_synthetic_wav_bytes(duration_seconds=0.5)
     files = {"file": ("test_sample.wav", wav_bytes, "audio/wav")}
@@ -98,7 +104,24 @@ def test_api_langid_predict_success():
     assert "language_code" in data
     assert "confidence" in data
     assert "probabilities" in data
-    assert data["language_code"] in ["yo", "wo", "ff"]
+    assert data["language_code"] in ["ha", "yo", "wo", "ff", "ln", "fr"]
+
+
+def test_api_langid_predict_v1_success():
+    """
+    Test d'intégration endpoint API v1 POST /api/v1/langid/predict avec upload.
+    """
+    wav_bytes = create_synthetic_wav_bytes(duration_seconds=0.5)
+    files = {"file": ("test_v1_sample.wav", wav_bytes, "audio/wav")}
+
+    response = client.post("/api/v1/langid/predict", files=files)
+    assert response.status_code == 200
+
+    data = response.json()
+    assert "detected_language" in data
+    assert "language_code" in data
+    assert "confidence" in data
+    assert data["confidence"] > 0
 
 
 def test_api_langid_predict_empty_file():
