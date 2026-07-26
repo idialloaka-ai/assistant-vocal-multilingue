@@ -53,6 +53,7 @@ frontend/build/
 backend/data/raw/
 backend/data/processed/
 backend/data/faiss_index/*.index
+backend/uploads/
 *.pt
 *.pth
 *.bin
