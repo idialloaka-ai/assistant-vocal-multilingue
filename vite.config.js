@@ -12,5 +12,17 @@ export default defineConfig({
   server: {
     port: 5173,
     host: true,
+    proxy: {
+      '/health': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        secure: false,
+      },
+      '/api': {
+        target: 'http://127.0.0.1:8000',
+        changeOrigin: true,
+        secure: false,
+      },
+    },
   },
 });
