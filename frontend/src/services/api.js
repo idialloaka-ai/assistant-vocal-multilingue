@@ -2,23 +2,44 @@
  * Client Service API Kasa pour l'interconnexion Frontend React <-> Backend FastAPI.
  */
 
-const API_BASE_URL = 'http://localhost:8000';
+const BASE_URLS = ['http://127.0.0.1:8000', 'http://localhost:8000'];
+let activeBaseUrl = BASE_URLS[0];
 
 export const apiService = {
+  /**
+   * Tente d'effectuer un fetch avec basculement automatique entre 127.0.0.1 et localhost.
+   */
+  async fetchWithFallback(endpoint, options = {}) {
+    for (const baseUrl of [activeBaseUrl, ...BASE_URLS.filter(b => b !== activeBaseUrl)]) {
+      try {
+        const response = await fetch(`${baseUrl}${endpoint}`, options);
+        if (response.ok || response.status < 500) {
+          activeBaseUrl = baseUrl;
+          return response;
+        }
+      } catch (err) {
+        // Essayer le lien d'origine suivant
+      }
+    }
+    throw new Error("Impossible de se connecter au serveur Backend FastAPI.");
+  },
+
   /**
    * Vérifie le statut de santé du serveur backend API (/health).
    */
   async checkHealth() {
-    try {
-      const response = await fetch(`${API_BASE_URL}/health`);
-      if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+    for (const baseUrl of BASE_URLS) {
+      try {
+        const response = await fetch(`${baseUrl}/health`);
+        if (response.ok) {
+          activeBaseUrl = baseUrl;
+          return await response.json();
+        }
+      } catch (error) {
+        // Tester l'autre adresse
       }
-      return await response.json();
-    } catch (error) {
-      console.warn('API Backend non joignable :', error);
-      return { status: 'offline' };
     }
+    return { status: 'offline' };
   },
 
   /**
@@ -41,15 +62,10 @@ export const apiService = {
     }
     formData.append('file', fileOrBlob, filename);
 
-    const response = await fetch(`${API_BASE_URL}/api/v1/langid/predict`, {
+    const response = await this.fetchWithFallback('/api/v1/langid/predict', {
       method: 'POST',
       body: formData,
     });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.detail || `Erreur d'identification de langue (${response.status})`);
-    }
 
     return await response.json();
   },
@@ -74,15 +90,10 @@ export const apiService = {
     }
     formData.append('file', fileOrBlob, filename);
 
-    const response = await fetch(`${API_BASE_URL}/api/v1/audio/transcribe`, {
+    const response = await this.fetchWithFallback('/api/v1/audio/transcribe', {
       method: 'POST',
       body: formData,
     });
-
-    if (!response.ok) {
-      const errorData = await response.json().catch(() => ({}));
-      throw new Error(errorData.detail || `Erreur de transcription (${response.status})`);
-    }
 
     return await response.json();
   },
@@ -96,17 +107,13 @@ export const apiService = {
       payload.languages = languages;
     }
 
-    const response = await fetch(`${API_BASE_URL}/api/v1/search`, {
+    const response = await this.fetchWithFallback('/api/v1/search', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
       body: JSON.stringify(payload),
     });
-
-    if (!response.ok) {
-      throw new Error(`Erreur de recherche RAG (${response.status})`);
-    }
 
     return await response.json();
   },
@@ -115,10 +122,7 @@ export const apiService = {
    * Récupère les statistiques et métriques d'évaluation IA (/api/v1/analytics).
    */
   async getAnalytics() {
-    const response = await fetch(`${API_BASE_URL}/api/v1/analytics`);
-    if (!response.ok) {
-      throw new Error(`Erreur de récupération des métriques (${response.status})`);
-    }
+    const response = await this.fetchWithFallback('/api/v1/analytics');
     return await response.json();
   },
 };
