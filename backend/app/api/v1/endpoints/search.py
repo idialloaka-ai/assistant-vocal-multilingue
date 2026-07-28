@@ -27,7 +27,10 @@ async def search_multilingual(payload: SearchQuery) -> SearchResponse:
     """
     query_lower = payload.query.lower()
     detected_lang = "Français"
-    if any(w in query_lower for w in ["price", "market", "food", "inflation", "report", "lagos"]):
+    if any(
+        w in query_lower
+        for w in ["price", "market", "food", "inflation", "report", "lagos"]
+    ):
         detected_lang = "Anglais"
     elif any(w in query_lower for w in ["isu", "owo", "yoruba"]):
         detected_lang = "Yoruba"
@@ -40,7 +43,7 @@ async def search_multilingual(payload: SearchQuery) -> SearchResponse:
         query_text=payload.query,
         top_k=payload.top_k,
         languages=payload.languages,
-        min_score=payload.min_score
+        min_score=payload.min_score,
     )
 
     items = [SearchResultItem(**item) for item in formatted_items]
@@ -50,5 +53,5 @@ async def search_multilingual(payload: SearchQuery) -> SearchResponse:
         detected_language=detected_lang,
         total_matches=len(items),
         latency_ms=round(latency_ms, 2),
-        items=items
+        items=items,
     )

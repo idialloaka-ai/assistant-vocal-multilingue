@@ -22,6 +22,8 @@ for _path in [_root_dir, _backend_dir]:
 # Injection dynamique de FFmpeg (via imageio_ffmpeg) dans le PATH système
 try:
     import shutil
+
+    # pyrefly: ignore [missing-import]
     import imageio_ffmpeg
 
     ffmpeg_exe = imageio_ffmpeg.get_ffmpeg_exe()

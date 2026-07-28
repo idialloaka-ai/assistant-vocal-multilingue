@@ -2,7 +2,6 @@
 Suite de tests unitaires pour le service FAISS et l'endpoint de recherche RAG v1 (/api/v1/search).
 """
 
-import pytest
 from fastapi.testclient import TestClient
 
 try:
@@ -38,7 +37,7 @@ def test_faiss_service_add_document() -> None:
         language="Yoruba",
         language_code="yo",
         audio_duration="0:30",
-        source="Test Unit"
+        source="Test Unit",
     )
 
     assert len(service.documents) == initial_count + 1
@@ -78,11 +77,7 @@ def test_api_v1_search_endpoint_success() -> None:
     """
     Vérifie le bon fonctionnement de l'endpoint API v1 POST /api/v1/search.
     """
-    payload = {
-        "query": "Prix du marché à Lagos",
-        "top_k": 3,
-        "languages": ["yo", "wo"]
-    }
+    payload = {"query": "Prix du marché à Lagos", "top_k": 3, "languages": ["yo", "wo"]}
 
     response = client.post("/api/v1/search", json=payload)
     assert response.status_code == 200

@@ -2,7 +2,6 @@
 Schémas Pydantic pour les statistiques et métriques IA Kasa (Macro-F1, Recall@k, WER/CER, LoRA Fine-Tuning).
 """
 
-from typing import List, Optional
 from pydantic import BaseModel, Field
 
 
@@ -13,11 +12,19 @@ class WERBenchmark(BaseModel):
 
     language: str = Field(..., description="Nom de la langue")
     code: str = Field(..., description="Code ISO de la langue")
-    base_wer: Optional[float] = Field(None, description="Score WER modèle de base Whisper (ex: 34.2)")
-    wer_score: float = Field(..., description="Score WER après LoRA Fine-Tuning en pourcentage (ex: 14.3)")
-    cer_score: float = Field(..., description="Score CER après LoRA Fine-Tuning en pourcentage (ex: 5.9)")
-    f1_score: Optional[float] = Field(None, description="Score F1 de la langue (ex: 0.93)")
-    improvement: Optional[str] = Field(None, description="Taux de réduction du WER (ex: '-58.2%')")
+    base_wer: float | None = Field(
+        None, description="Score WER modèle de base Whisper (ex: 34.2)"
+    )
+    wer_score: float = Field(
+        ..., description="Score WER après LoRA Fine-Tuning en pourcentage (ex: 14.3)"
+    )
+    cer_score: float = Field(
+        ..., description="Score CER après LoRA Fine-Tuning en pourcentage (ex: 5.9)"
+    )
+    f1_score: float | None = Field(None, description="Score F1 de la langue (ex: 0.93)")
+    improvement: str | None = Field(
+        None, description="Taux de réduction du WER (ex: '-58.2%')"
+    )
 
 
 class RecallMetrics(BaseModel):
@@ -39,7 +46,9 @@ class RegionalAccuracy(BaseModel):
     """
 
     region: str = Field(..., description="Nom du cluster régional")
-    accuracy: float = Field(..., description="Taux de précision en pourcentage (ex: 94.2)")
+    accuracy: float = Field(
+        ..., description="Taux de précision en pourcentage (ex: 94.2)"
+    )
 
 
 class AnalyticsResponse(BaseModel):
@@ -51,7 +60,8 @@ class AnalyticsResponse(BaseModel):
         ..., description="Score Macro-F1 global d'identification de langue (ex: 0.92)"
     )
     wer_reduction_percent: str = Field(
-        "-58.3%", description="Réduction moyenne globale du WER grâce au Fine-Tuning LoRA"
+        "-58.3%",
+        description="Réduction moyenne globale du WER grâce au Fine-Tuning LoRA",
     )
     inference_speed_gain: str = Field(
         "+3.4x", description="Gain de vitesse d'inférence grâce à LoRA PEFT"
@@ -59,10 +69,10 @@ class AnalyticsResponse(BaseModel):
     recall_metrics: RecallMetrics = Field(
         ..., description="Métriques de recherche vectorielle Recall@k"
     )
-    wer_benchmarks: List[WERBenchmark] = Field(
+    wer_benchmarks: list[WERBenchmark] = Field(
         ..., description="Benchmarks WER/CER comparatifs par langue"
     )
-    regional_accuracy: Optional[List[RegionalAccuracy]] = Field(
+    regional_accuracy: list[RegionalAccuracy] | None = Field(
         None, description="Taux de précision par cluster régional"
     )
     total_participants: int = Field(

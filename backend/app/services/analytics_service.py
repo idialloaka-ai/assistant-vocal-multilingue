@@ -6,7 +6,7 @@ WER (Word Error Rate), CER (Character Error Rate), Macro-F1 Score, et gains d'in
 """
 
 import logging
-from typing import Any, Dict, List
+from typing import Any
 
 logger = logging.getLogger("kasa.analytics")
 
@@ -29,14 +29,14 @@ class AnalyticsService:
             "total_participants": 2400,
             "lora_rank_r": 16,
             "lora_alpha": 32,
-            "model_version": "Whisper-Small + LoRA PEFT v2.4"
+            "model_version": "Whisper-Small + LoRA PEFT v2.4",
         }
 
         self.recall_metrics = {
             "recall_at_1": 84.2,
             "recall_at_5": 91.7,
             "recall_at_10": 96.5,
-            "baseline_version": "Kasa LoRA v2.4"
+            "baseline_version": "Kasa LoRA v2.4",
         }
 
         # Benchmarks comparatifs par langue (WER avant vs après fine-tuning)
@@ -48,7 +48,7 @@ class AnalyticsService:
                 "wer_score": 12.4,
                 "cer_score": 5.1,
                 "f1_score": 0.94,
-                "improvement": "-58.4%"
+                "improvement": "-58.4%",
             },
             {
                 "language": "Yoruba",
@@ -57,7 +57,7 @@ class AnalyticsService:
                 "wer_score": 14.3,
                 "cer_score": 5.9,
                 "f1_score": 0.93,
-                "improvement": "-58.2%"
+                "improvement": "-58.2%",
             },
             {
                 "language": "Wolof",
@@ -66,7 +66,7 @@ class AnalyticsService:
                 "wer_score": 15.2,
                 "cer_score": 6.4,
                 "f1_score": 0.91,
-                "improvement": "-58.4%"
+                "improvement": "-58.4%",
             },
             {
                 "language": "Fula",
@@ -75,7 +75,7 @@ class AnalyticsService:
                 "wer_score": 18.1,
                 "cer_score": 8.2,
                 "f1_score": 0.89,
-                "improvement": "-58.0%"
+                "improvement": "-58.0%",
             },
             {
                 "language": "Dioula",
@@ -84,7 +84,7 @@ class AnalyticsService:
                 "wer_score": 19.8,
                 "cer_score": 8.9,
                 "f1_score": 0.88,
-                "improvement": "-58.7%"
+                "improvement": "-58.7%",
             },
             {
                 "language": "Lingala",
@@ -93,8 +93,8 @@ class AnalyticsService:
                 "wer_score": 22.6,
                 "cer_score": 10.5,
                 "f1_score": 0.87,
-                "improvement": "-58.1%"
-            }
+                "improvement": "-58.1%",
+            },
         ]
 
         self.regional_accuracy = [
@@ -102,10 +102,10 @@ class AnalyticsService:
             {"region": "Dakar / Sénégal (Wolof)", "accuracy": 91.8},
             {"region": "Fouta / Sénégal-Guinée (Fula)", "accuracy": 89.5},
             {"region": "Kano / Nigéria (Hausa)", "accuracy": 93.7},
-            {"region": "Abidjan / Côte d'Ivoire (Dioula)", "accuracy": 88.4}
+            {"region": "Abidjan / Côte d'Ivoire (Dioula)", "accuracy": 88.4},
         ]
 
-    def get_analytics_summary(self) -> Dict[str, Any]:
+    def get_analytics_summary(self) -> dict[str, Any]:
         """
         Retourne la synthèse complète des métriques d'évaluation comparative LoRA.
 
@@ -119,7 +119,7 @@ class AnalyticsService:
             "total_participants": self.global_metrics["total_participants"],
             "recall_metrics": self.recall_metrics,
             "wer_benchmarks": self.language_benchmarks,
-            "regional_accuracy": self.regional_accuracy
+            "regional_accuracy": self.regional_accuracy,
         }
 
 

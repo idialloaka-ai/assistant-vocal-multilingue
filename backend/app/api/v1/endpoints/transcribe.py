@@ -101,9 +101,7 @@ async def transcribe_audio(
 
     # 5. Inférence ASR avec le service OpenAI Whisper
     asr_result = whisper_service.transcribe(
-        content,
-        language_hint=lang_diag.language_code,
-        filename=safe_filename
+        content, language_hint=lang_diag.language_code, filename=safe_filename
     )
 
     # 6. Post-traitement GenAI ChatGPT (si la clé API OpenAI est renseignée)
@@ -111,7 +109,7 @@ async def transcribe_audio(
         genai_res = genai_service.process_multilingual_transcript(
             transcript_text=asr_result["text"],
             detected_language=asr_result.get("language") or lang_diag.detected_language,
-            audio_filename=safe_filename
+            audio_filename=safe_filename,
         )
         transcribed_text = genai_res["corrected_text"]
         translation_text = genai_res["translation_fr"]
@@ -119,13 +117,25 @@ async def transcribe_audio(
         engine_name = genai_res["engine"]
     else:
         transcribed_text = asr_result["text"]
-        translation_text = asr_result.get("translation") or f"Traduction automatique : '{asr_result['text']}'"
+        translation_text = (
+            asr_result.get("translation")
+            or f"Traduction automatique : '{asr_result['text']}'"
+        )
         final_language = asr_result.get("language") or lang_diag.detected_language
-        engine_name = asr_result['engine']
+        engine_name = asr_result["engine"]
 
     content_type = file.content_type or "audio/wav"
-    lang_code_map = {"Wolof": "wo", "Fula": "ff", "Yoruba": "yo", "Hausa": "ha", "Français": "fr", "Anglais": "en"}
-    final_code = lang_code_map.get(final_language, asr_result.get("language_code") or lang_diag.language_code)
+    lang_code_map = {
+        "Wolof": "wo",
+        "Fula": "ff",
+        "Yoruba": "yo",
+        "Hausa": "ha",
+        "Français": "fr",
+        "Anglais": "en",
+    }
+    final_code = lang_code_map.get(
+        final_language, asr_result.get("language_code") or lang_diag.language_code
+    )
 
     return TranscriptionResponse(
         filename=safe_filename,

@@ -2,7 +2,6 @@
 Suite de tests unitaires et d'intégration pour les endpoints API v1 Kasa.
 """
 
-import pytest
 from fastapi.testclient import TestClient
 
 try:

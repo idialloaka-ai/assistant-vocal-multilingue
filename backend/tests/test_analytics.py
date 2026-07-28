@@ -2,15 +2,17 @@
 Suite de tests unitaires pour le service d'analytique et l'endpoint API v1 GET /api/v1/analytics.
 """
 
-import pytest
 from fastapi.testclient import TestClient
 
 try:
     from backend.app.main import app
-    from backend.app.services.analytics_service import AnalyticsService, analytics_service
+    from backend.app.services.analytics_service import (
+        AnalyticsService,
+        analytics_service,
+    )
 except ImportError:
     from app.main import app
-    from app.services.analytics_service import AnalyticsService, analytics_service
+    from app.services.analytics_service import AnalyticsService
 
 client = TestClient(app)
 
