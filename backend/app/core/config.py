@@ -28,6 +28,9 @@ class Settings(BaseSettings):
     DEBUG: bool = True
     ENVIRONMENT: str = "development"
 
+    # Clés d'API tierces (Optionnel : OpenAI / ChatGPT API pour mode Cloud)
+    OPENAI_API_KEY: str | None = None
+
     # Sécurité et CORS
     SECRET_KEY: str = "kasa_super_secret_development_key_change_in_production"
     CORS_ORIGINS: list[str] = [
@@ -35,6 +38,7 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://127.0.0.1:3000",
         "http://127.0.0.1:5173",
+        "*",
     ]
 
     # Modèles de configuration Pydantic

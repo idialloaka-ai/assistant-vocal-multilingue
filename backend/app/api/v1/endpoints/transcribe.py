@@ -1,18 +1,21 @@
 """
-Endpoint API v1 pour l'upload, la transcription vocale OpenAI Whisper ASR et l'identification de langue LangID.
+Endpoint API v1 pour l'upload, la transcription vocale OpenAI Whisper ASR, l'identification de langue LangID et le traitement GenAI ChatGPT.
 """
 
 from pathlib import Path
+
 from fastapi import APIRouter, File, HTTPException, UploadFile, status
 
 try:
     from backend.app.core.logging import logger
     from backend.app.schemas.transcription import TranscriptionResponse
+    from backend.app.services.genai_service import genai_service
     from backend.app.services.langid_service import langid_service
     from backend.app.services.whisper_service import whisper_service
 except ImportError:
     from app.core.logging import logger
     from app.schemas.transcription import TranscriptionResponse
+    from app.services.genai_service import genai_service
     from app.services.langid_service import langid_service
     from app.services.whisper_service import whisper_service
 
@@ -34,8 +37,8 @@ UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
     "/transcribe",
     response_model=TranscriptionResponse,
     status_code=status.HTTP_200_OK,
-    summary="Upload multipart, LangID & transcription réelle (OpenAI Whisper ASR)",
-    description="Reçoit un fichier audio, exécute la détection de langue (LangID) et la transcription vocale OpenAI Whisper.",
+    summary="Upload multipart, LangID & transcription réelle (Whisper ASR & ChatGPT API)",
+    description="Reçoit un fichier audio, exécute la détection de langue (LangID) et la transcription vocale OpenAI Whisper avec post-traitement GenAI.",
 )
 async def transcribe_audio(
     file: UploadFile = File(
@@ -43,7 +46,7 @@ async def transcribe_audio(
     )
 ) -> TranscriptionResponse:
     """
-    Reçoit un fichier multipart, valide le format, exécute le diagnostic LangID et l'inférence ASR OpenAI Whisper.
+    Reçoit un fichier multipart, valide le format, exécute le diagnostic LangID, l'inférence ASR OpenAI Whisper et l'affinage GenAI.
     """
     if not file or not file.filename:
         raise HTTPException(
@@ -103,19 +106,35 @@ async def transcribe_audio(
         filename=safe_filename
     )
 
+    # 6. Post-traitement GenAI ChatGPT (si la clé API OpenAI est renseignée)
+    if genai_service.is_available():
+        genai_res = genai_service.process_multilingual_transcript(
+            transcript_text=asr_result["text"],
+            detected_language=asr_result.get("language") or lang_diag.detected_language,
+            audio_filename=safe_filename
+        )
+        transcribed_text = genai_res["corrected_text"]
+        translation_text = genai_res["translation_fr"]
+        final_language = genai_res["confirmed_language"]
+        engine_name = genai_res["engine"]
+    else:
+        transcribed_text = asr_result["text"]
+        translation_text = asr_result.get("translation") or f"Traduction automatique : '{asr_result['text']}'"
+        final_language = asr_result.get("language") or lang_diag.detected_language
+        engine_name = asr_result['engine']
+
     content_type = file.content_type or "audio/wav"
-    detected_lang = asr_result.get("language") or lang_diag.detected_language
-    detected_code = asr_result.get("language_code") or lang_diag.language_code
-    translation_text = asr_result.get("translation") or f"Traduction automatique : '{asr_result['text']}'"
+    lang_code_map = {"Wolof": "wo", "Fula": "ff", "Yoruba": "yo", "Hausa": "ha", "Français": "fr", "Anglais": "en"}
+    final_code = lang_code_map.get(final_language, asr_result.get("language_code") or lang_diag.language_code)
 
     return TranscriptionResponse(
         filename=safe_filename,
         content_type=content_type,
         size_bytes=size_bytes,
-        message=f"Diagnostic LangID [{detected_lang} {lang_diag.confidence*100:.0f}%] & ASR {asr_result['engine']} ({asr_result['inference_time_seconds']}s)",
-        text=asr_result["text"],
-        language=detected_lang,
-        language_code=detected_code,
+        message=f"Diagnostic LangID [{final_language} {lang_diag.confidence*100:.0f}%] & ASR {engine_name} ({asr_result['inference_time_seconds']}s)",
+        text=transcribed_text,
+        language=final_language,
+        language_code=final_code,
         confidence=lang_diag.confidence,
         duration_seconds=lang_diag.audio_duration_seconds,
         translation=translation_text,
