@@ -99,7 +99,7 @@ async def transcribe_audio(
 
     # 5. Inférence ASR avec le service OpenAI Whisper
     asr_result = whisper_service.transcribe(
-        str(target_path), language_hint=lang_diag.language_code
+        content, language_hint=lang_diag.language_code
     )
 
     content_type = file.content_type or "audio/wav"
@@ -114,6 +114,6 @@ async def transcribe_audio(
         language_code=lang_diag.language_code,
         confidence=lang_diag.confidence,
         duration_seconds=lang_diag.audio_duration_seconds,
-        translation="Bienvenue, bonjour. J'espère que tout se passe bien. Nous sommes ravis de vous informer que notre nouveau système est fonctionnel.",
+        translation=f"Traduction automatique : '{asr_result['text']}'",
         wer_estimate=0.028,
     )

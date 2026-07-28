@@ -5,8 +5,6 @@ Extrait les descripteurs audio essentiels (MFCC, Spectral Centroid, Spectral Rol
 Zero Crossing Rate, Chroma) pour les modèles de classification de langue.
 """
 
-import io
-
 import numpy as np
 
 
@@ -35,8 +33,9 @@ class AudioProcessor:
         try:
             import io
             import os
-            import soundfile as sf
+
             import librosa
+            import soundfile as sf
 
             # 1. Essai de décodage direct via soundfile (WAV, FLAC, OGG)
             try:
