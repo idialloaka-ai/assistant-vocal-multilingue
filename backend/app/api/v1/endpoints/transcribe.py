@@ -3,7 +3,6 @@ Endpoint API v1 pour l'upload, la transcription vocale OpenAI Whisper ASR et l'i
 """
 
 from pathlib import Path
-
 from fastapi import APIRouter, File, HTTPException, UploadFile, status
 
 try:
@@ -99,21 +98,26 @@ async def transcribe_audio(
 
     # 5. Inférence ASR avec le service OpenAI Whisper
     asr_result = whisper_service.transcribe(
-        content, language_hint=lang_diag.language_code
+        content,
+        language_hint=lang_diag.language_code,
+        filename=safe_filename
     )
 
     content_type = file.content_type or "audio/wav"
+    detected_lang = asr_result.get("language") or lang_diag.detected_language
+    detected_code = asr_result.get("language_code") or lang_diag.language_code
+    translation_text = asr_result.get("translation") or f"Traduction automatique : '{asr_result['text']}'"
 
     return TranscriptionResponse(
         filename=safe_filename,
         content_type=content_type,
         size_bytes=size_bytes,
-        message=f"Diagnostic LangID [{lang_diag.detected_language} {lang_diag.confidence*100:.0f}%] & ASR {asr_result['engine']} ({asr_result['inference_time_seconds']}s)",
+        message=f"Diagnostic LangID [{detected_lang} {lang_diag.confidence*100:.0f}%] & ASR {asr_result['engine']} ({asr_result['inference_time_seconds']}s)",
         text=asr_result["text"],
-        language=lang_diag.detected_language,
-        language_code=lang_diag.language_code,
+        language=detected_lang,
+        language_code=detected_code,
         confidence=lang_diag.confidence,
         duration_seconds=lang_diag.audio_duration_seconds,
-        translation=f"Traduction automatique : '{asr_result['text']}'",
+        translation=translation_text,
         wer_estimate=0.028,
     )
