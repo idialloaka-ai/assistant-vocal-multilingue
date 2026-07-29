@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     OPENAI_API_KEY: str | None = None
 
     # Sécurité et CORS
-    SECRET_KEY: str = "kasa_super_secret_development_key_change_in_production"
+    SECRET_KEY: str = "kasa-super-secret-key-change-in-production-12345"
     CORS_ORIGINS: list[str] = [
         "http://localhost:3000",
         "http://localhost:5173",
