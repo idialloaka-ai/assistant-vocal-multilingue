@@ -1,0 +1,41 @@
+# ===== AfriVoice AI — dépendances Python =====
+
+# --- Données & analyse ---
+pandas>=2.1
+numpy>=1.26
+matplotlib>=3.8
+seaborn>=0.13
+
+# --- Dataset Google FLEURS ---
+datasets>=2.16
+huggingface-hub>=0.20
+
+# --- Audio ---
+librosa>=0.10
+soundfile>=0.12
+
+# --- Machine Learning ---
+scikit-learn>=1.4
+xgboost>=2.0
+lightgbm>=4.3
+
+# --- Deep Learning ---
+torch>=2.2
+
+# --- NLP / modèles pré-entraînés ---
+transformers>=4.38
+sentencepiece>=0.2
+spacy>=3.7
+sentence-transformers>=2.6
+
+# --- Speech-to-Text (Whisper) & traduction (NLLB-200) ---
+# fournis par `transformers` + `torch` ci-dessus
+
+# --- Recherche vectorielle (RAG) ---
+faiss-cpu>=1.8
+
+# --- API & interface ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+streamlit>=1.32

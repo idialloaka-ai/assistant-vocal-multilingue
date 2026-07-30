@@ -1,0 +1,555 @@
+/* ============================================================
+   AfriVoice AI — feuille de styles
+   Palette : 1 primaire (terracotta), 1 accent (ambre/or),
+   3 neutres (encre, sable, blanc cassé).
+   ============================================================ */
+
+:root {
+  --ink: #1c1a17;
+  --ink-soft: #4b453d;
+  --sand: #f4ece0;
+  --paper: #fbf7f0;
+  --line: #e4d8c6;
+
+  --primary: #c1502e; /* terracotta */
+  --primary-dark: #9c3d20;
+  --accent: #e0a340; /* ambre / or */
+
+  --radius: 18px;
+
+  --font-title: "Sora", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  background: var(--paper);
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.55;
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+}
+.brand {
+  display: flex;
+  align-items: center;
+}
+
+.brand-logo {
+  height: 60px; /* ajuste la taille selon tes besoins */
+  width: auto;
+  display: block;
+}
+.text-balance {
+  text-wrap: balance;
+}
+.text-pretty {
+  text-wrap: pretty;
+}
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, rgba(224, 163, 64, 0.16), transparent 60%),
+    radial-gradient(50rem 35rem at -10% 20%, rgba(193, 80, 46, 0.12), transparent 55%);
+}
+
+/* ---------------- Header ---------------- */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem clamp(1rem, 4vw, 3rem);
+  flex-wrap: wrap;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.35rem;
+}
+
+.brand-mark {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--primary);
+}
+
+.brand-accent {
+  color: var(--primary);
+}
+
+.langs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.lang-chip {
+  font-size: 0.78rem;
+  font-weight: 500;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--sand);
+  color: var(--ink-soft);
+  border: 1px solid var(--line);
+}
+.lang-chip.more {
+  background: var(--primary);
+  color: var(--paper);
+  border-color: var(--primary);
+}
+
+/* ---------------- Layout ---------------- */
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 1rem clamp(1rem, 4vw, 3rem) 4rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 2rem 0 2.5rem;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.9rem;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: clamp(1.9rem, 4.5vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 1.1rem auto 0;
+  max-width: 40rem;
+  color: var(--ink-soft);
+  font-size: 1.05rem;
+}
+
+/* ---------------- Studio ---------------- */
+.studio {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+}
+
+@media (min-width: 860px) {
+  .studio {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.panel {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.25rem;
+}
+
+.panel-head h2 {
+  font-family: var(--font-title);
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.28rem 0.65rem;
+  border-radius: 999px;
+}
+.pill.idle {
+  background: var(--sand);
+  color: var(--ink-soft);
+}
+.pill.recording {
+  background: var(--primary);
+  color: var(--paper);
+}
+.pill.lang {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ---------------- Recorder ---------------- */
+.recorder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 0 0.5rem;
+}
+
+.record-btn {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: var(--primary);
+  display: grid;
+  place-items: center;
+}
+.record-btn:hover {
+  transform: translateY(-2px);
+}
+.record-btn.recording {
+  animation: pulse 1.4s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(193, 80, 46, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 22px rgba(193, 80, 46, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(193, 80, 46, 0);
+  }
+}
+
+.mic-icon {
+  width: 22px;
+  height: 34px;
+}
+.mic-icon::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 26px;
+  margin: 0 auto;
+  border-radius: 999px;
+  background: var(--paper);
+}
+.mic-icon::after {
+  content: "";
+  display: block;
+  width: 26px;
+  height: 8px;
+  margin: 2px auto 0;
+  border: 3px solid var(--paper);
+  border-top: none;
+  border-radius: 0 0 14px 14px;
+}
+
+.waveform {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 34px;
+  opacity: 0.35;
+}
+.waveform.active {
+  opacity: 1;
+}
+.waveform span {
+  width: 4px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--primary);
+}
+.waveform.active span {
+  animation: wave 0.9s ease-in-out infinite;
+}
+.waveform span:nth-child(odd) {
+  animation-delay: 0.15s;
+}
+.waveform span:nth-child(3n) {
+  animation-delay: 0.3s;
+}
+
+@keyframes wave {
+  0%,
+  100% {
+    height: 8px;
+  }
+  50% {
+    height: 30px;
+  }
+}
+
+.hint {
+  font-size: 0.85rem;
+  color: var(--ink-soft);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--ink-soft);
+  font-size: 0.8rem;
+  margin: 1.4rem 0;
+  gap: 0.75rem;
+}
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.upload {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.9rem;
+  border: 1.5px dashed var(--line);
+  border-radius: 12px;
+  cursor: pointer;
+  color: var(--ink-soft);
+  font-weight: 500;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+.upload:hover {
+  border-color: var(--primary);
+  background: var(--sand);
+}
+.upload-icon {
+  width: 18px;
+  height: 18px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  position: relative;
+}
+.upload-icon::after {
+  content: "";
+  position: absolute;
+  width: 2px;
+  height: 9px;
+  background: currentColor;
+  left: 6px;
+  top: 3px;
+}
+
+.options {
+  margin-top: 1.2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.options label {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+.options select {
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+}
+
+#audio-preview {
+  width: 100%;
+  margin-top: 1.2rem;
+}
+
+.analyze-btn {
+  margin-top: 1.4rem;
+  width: 100%;
+  padding: 0.95rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--primary);
+  color: var(--paper);
+  font-family: var(--font-title);
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+.analyze-btn:hover:not(:disabled) {
+  background: var(--primary-dark);
+  transform: translateY(-1px);
+}
+.analyze-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---------------- Result ---------------- */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+  color: var(--ink-soft);
+  padding: 3rem 1rem;
+}
+.empty-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+}
+
+.result-content {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.result-block {
+  padding: 1rem 1.1rem;
+  border-radius: 12px;
+  background: var(--sand);
+  border: 1px solid var(--line);
+}
+.result-block h3 {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+.result-block.highlight {
+  background: rgba(224, 163, 64, 0.14);
+  border-color: rgba(224, 163, 64, 0.5);
+}
+.result-block.highlight p {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.mono {
+  font-family: ui-monospace, "SFMono-Regular", Menlo, monospace;
+  font-size: 0.95rem;
+}
+#context-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+#context-list li {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.7rem;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+#context-list .score {
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.loader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  padding: 3rem 1rem;
+  color: var(--ink-soft);
+}
+.spinner {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 4px solid var(--line);
+  border-top-color: var(--primary);
+  animation: spin 0.8s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.error-msg {
+  color: var(--primary-dark);
+  background: rgba(193, 80, 46, 0.1);
+  border: 1px solid rgba(193, 80, 46, 0.3);
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem;
+}
+
+/* ---------------- Pipeline ---------------- */
+.pipeline {
+  margin-top: 3.5rem;
+  text-align: center;
+}
+.pipeline-title {
+  font-family: var(--font-title);
+  font-size: 1.3rem;
+  margin-bottom: 1.5rem;
+}
+.steps {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.steps li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 1rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+.step-num {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--paper);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* ---------------- Footer ---------------- */
+.site-footer {
+  text-align: center;
+  padding: 2rem 1rem 3rem;
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+}

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AfriVoice AI — Assistant vocal multilingue</title>
+    <meta
+      name="description"
+      content="Écoutez, reconnaissez et traduisez automatiquement les langues africaines vers le français avec AfriVoice AI."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <div class="backdrop" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">
+  <img src="/static/kasa.png"
+       alt="Logo Kasa"
+       class="brand-logo">
+</div>
+      <nav class="langs" aria-label="Langues supportées">
+        <span class="lang-chip">Wolof</span>
+        <span class="lang-chip">Yoruba</span>
+        <span class="lang-chip">Hausa</span>
+        <span class="lang-chip">Swahili</span>
+        <span class="lang-chip">Bambara</span>
+        <span class="lang-chip more">+4</span>
+      </nav>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Reconnaissance vocale multilingue</p>
+        <h1 class="title text-balance">
+          Parlez votre langue.<br />Nous la comprenons et la traduisons.
+        </h1>
+        <p class="subtitle text-pretty">
+          AfriVoice AI écoute, identifie automatiquement la langue africaine parlée,
+          retranscrit la voix puis la traduit en français — en temps réel.
+        </p>
+      </section>
+
+      <section class="studio" aria-label="Studio d'enregistrement">
+        <div class="panel record-panel">
+          <div class="panel-head">
+            <h2>Enregistrement</h2>
+            <span id="status-pill" class="pill idle">Prêt</span>
+          </div>
+
+          <div class="recorder">
+            <button id="record-btn" class="record-btn" type="button" aria-label="Démarrer l'enregistrement">
+               <i class="fa-solid fa-microphone" style="color: rgb(255, 255, 255); font-size: 60px;"></i>
+            </button>
+            <div class="waveform" id="waveform" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <p id="record-hint" class="hint">Appuyez pour parler</p>
+          </div>
+
+          <div class="divider"><span>ou</span></div>
+
+          <label class="upload">
+            <input id="file-input" type="file" accept="audio/*" hidden />
+            <span class="upload-icon" aria-hidden="true"></span>
+            <span class="upload-text">Importer un fichier audio</span>
+          </label>
+
+          <div class="options">
+            <label for="lang-select">Langue source (optionnel)</label>
+            <select id="lang-select">
+              <option value="">Détection automatique</option>
+              <option value="wo_sn">Wolof</option>
+              <option value="yo_ng">Yoruba</option>
+              <option value="ha_ng">Hausa</option>
+              <option value="ff_sn">Fulfulde</option>
+              <option value="ln_cd">Lingala</option>
+              <option value="bm_ml">Bambara</option>
+              <option value="sw_ke">Swahili</option>
+              <option value="ig_ng">Igbo</option>
+              <option value="am_et">Amharique</option>
+            </select>
+          </div>
+
+          <audio id="audio-preview" controls hidden></audio>
+
+          <button id="analyze-btn" class="analyze-btn" type="button" disabled>
+            Analyser & traduire
+          </button>
+        </div>
+
+        <div class="panel result-panel">
+          <div class="panel-head">
+            <h2>Résultat</h2>
+            <span id="detected-lang" class="pill lang" hidden></span>
+          </div>
+
+          <div id="empty-state" class="empty-state">
+            <span class="empty-icon" aria-hidden="true"></span>
+            <p>Le résultat de la reconnaissance et de la traduction s'affichera ici.</p>
+          </div>
+
+          <div id="result-content" class="result-content" hidden>
+            <article class="result-block">
+              <h3>Transcription</h3>
+              <p id="transcription-text" class="mono"></p>
+            </article>
+            <article class="result-block highlight">
+              <h3>Traduction française</h3>
+              <p id="translation-text"></p>
+            </article>
+            <article class="result-block" id="context-block" hidden>
+              <h3>Contexte similaire (RAG · FAISS)</h3>
+              <ul id="context-list"></ul>
+            </article>
+          </div>
+
+          <div id="loader" class="loader" hidden>
+            <span class="spinner" aria-hidden="true"></span>
+            <p>Traitement du pipeline en cours…</p>
+          </div>
+
+          <p id="error-msg" class="error-msg" hidden></p>
+        </div>
+      </section>
+
+      <section class="pipeline" aria-label="Étapes du pipeline">
+        <h2 class="pipeline-title">Le pipeline AfriVoice</h2>
+        <ol class="steps">
+          <li><span class="step-num">1</span> Voix</li>
+          <li><span class="step-num">2</span> Whisper · Speech-to-Text</li>
+          <li><span class="step-num">3</span> Détection de langue (ML)</li>
+          <li><span class="step-num">4</span> Embeddings · FAISS</li>
+          <li><span class="step-num">5</span> Traduction NLLB-200</li>
+          <li><span class="step-num">6</span> Français</li>
+        </ol>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>AfriVoice AI — Basé sur le dataset Google FLEURS · Whisper · NLLB-200 · FAISS</p>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>

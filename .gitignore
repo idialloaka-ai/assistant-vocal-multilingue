@@ -1,96 +1,19 @@
-# ===============================================
-# PYTHON & ENVIRONNEMENTS VIRTUELS
-# ===============================================
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-build/
-develop-eggs/
-dist/
-downloads/
-eggs/
-.eggs/
-lib/
-lib64/
-parts/
-sdist/
-var/
-wheels/
-share/python-wheels/
-*.egg-info/
-.installed.cfg
-*.egg
-MANIFEST
+# v0 sandbox internal files
+__v0_runtime_loader.js
+__v0_devtools.tsx
+__v0_jsx-dev-runtime.ts
+.snowflake/
+.v0-trash/
+.vercel/
 
-# Environnements virtuels
-.venv/
-venv/
-ENV/
-env/
-env.bak/
-venv.bak/
+# Environment variables
+.env*.local
 
-# ===============================================
-# NODE.JS & FRONTEND REACT
-# ===============================================
-node_modules/
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
-frontend/dist/
-frontend/build/
-*.timestamp-*.mjs
-
-# ===============================================
-# IA, MODÈLES ET DATASETS LOURDS
-# ===============================================
-backend/data/raw/
-backend/data/processed/
-backend/data/faiss_index/*.index
-backend/uploads/
-*.pt
-*.pth
-*.bin
-*.onnx
-*.safetensors
-*.h5
-
-# ===============================================
-# CACHES, JUPYTER & TESTS
-# ===============================================
-.ipynb_checkpoints
-.pytest_cache/
-.coverage
-htmlcov/
-.mypy_cache/
-.ruff_cache/
-*.log
-
-# ===============================================
-# IDES & SYSTEMES D'EXPLOITATION
-# ===============================================
-.vscode/
-!.vscode/settings.json
-!.vscode/tasks.json
-!.vscode/launch.json
-.idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.swp
-
-# OS Files
+# Common ignores
+node_modules
+.next/
 .DS_Store
-Thumbs.db
-Desktop.ini
-
-# Variables d'environnement locales
+__pycache__/
+*.pyc
 .env
+.env.*
